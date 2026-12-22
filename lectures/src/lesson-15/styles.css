@@ -1,0 +1,116 @@
+/* ===== lesson 15: lists, links and pictures. Every class here starts with l15- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* things this lesson hides and shows again (q-card, film-quiz, row and the l15 boxes all set a display) */
+#stage [hidden]{display:none!important}
+
+/* ---------- small shared bits ---------- */
+.l15-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l15-step{max-width:60ch;margin-inline:auto;font-size:1rem;line-height:1.8;text-wrap:balance}
+.l15-ask{min-height:3.2em;text-align:center}
+.b-l15ol{--c:var(--sky)} .b-l15ul{--c:var(--violet)}
+
+/* ---------- the phone browser of the fake site ---------- */
+.l15-phone{position:relative;align-self:center;width:min(100%,375px);padding:6px 8px 8px;border-radius:22px;background:#0a0b14;border:2px solid #3a3d55;box-shadow:0 18px 44px -18px #000}
+.l15-top{direction:ltr;display:flex;align-items:center;gap:4px;padding:0 0 6px}
+.l15-back{flex:none;width:44px;height:40px;border-radius:10px;background:none;border:0;color:#fff;font:700 1.4rem/1 var(--f-body)}
+.l15-back:active,.l15-tabs:active{background:rgba(255,255,255,.12)}
+.l15-back.l15-dim{opacity:.3}
+/* a long address is cut at its beginning, so the page's name at its end stays visible (the rtl box puts the overflow and the … on the left) */
+.l15-url{flex:1;min-width:0;padding:5px 12px;border-radius:99px;background:#20243d;color:#cfd3ea;font:400 .78rem var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left}
+.l15-tabs{flex:none;width:44px;height:40px;display:grid;place-items:center;border-radius:10px;background:none;border:0}
+.l15-tabs b{min-width:22px;height:22px;padding:0 3px;border:2px solid #fff;border-radius:6px;color:#fff;font:700 .78rem/18px var(--f-body);text-align:center}
+.l15-screen{border-radius:14px;overflow:hidden;background:#fff}
+
+/* the page itself looks like a plain browser page: every author style is reverted to the browser's own defaults */
+.l15-page{overflow:hidden auto;overscroll-behavior:contain;padding:8px;background:#fff;color:#000;font:16px/1.4 "Times New Roman",Times,serif;text-align:start;overflow-wrap:anywhere}
+.l15-page *{all:revert}
+.l15-page .l15-a{color:#0b57d0;text-decoration:underline;cursor:pointer;padding:.35em .1em;-webkit-tap-highlight-color:rgba(11,87,208,.25)}
+.l15-page .l15-img{max-width:100%;height:auto}
+/* like Chrome: a broken picture is a small box with an icon and its alt text */
+.l15-page .l15-broken{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 6px;border:1px solid #b9b9c6;color:#444;font:14px/1.4 Arial,"Segoe UI",sans-serif;vertical-align:bottom}
+.l15-page .l15-broken i{font-style:normal}
+.l15-page .l15-ph{display:grid;place-items:center;min-height:100%;padding:20px;text-align:center;background:#f2f2f7;color:#5d6180;font:600 .95rem var(--f-body)}
+.l15-page .l15-404{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 12px;text-align:center;color:#5d6180;font:400 .9rem/1.6 var(--f-body)}
+.l15-page .l15-404 i{font-style:normal;font-size:2.2rem}
+.l15-page .l15-404 b{color:#202124;font:700 1.05rem Arial,"Segoe UI",sans-serif}
+.l15-page .l15-code{direction:ltr;unicode-bidi:isolate;padding:2px 8px;border-radius:6px;background:#f2f2f7;color:#202124;font:400 .85rem var(--f-mono);overflow-wrap:anywhere}
+@keyframes l15-flash{0%,45%{background:#fff3b0}100%{background:transparent}}
+.l15-page .l15-flash{animation:l15-flash 1.6s}
+
+/* ---------- 3 · bullets or numbers ---------- */
+.l15-kinds{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.l15-kind{min-width:92px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 12px;border-radius:12px;background:#1b2150;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink)}
+.l15-kind:active{transform:translateY(2px);border-bottom-width:1px}
+.l15-kind code{direction:ltr;unicode-bidi:isolate;font:700 1.15rem var(--f-mono);color:var(--rose)}
+.l15-kind small{color:var(--ink-2);font-size:.75rem}
+.l15-codebox{align-self:center;width:min(100%,560px)}
+
+/* ---------- 6 · the anatomy of a link ---------- */
+.l15-anat{direction:ltr;align-self:center;width:min(100%,520px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.l15-part{flex:1 1 auto;min-width:0;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 10px;border-radius:14px;background:var(--glass-2);border:1.5px dashed var(--line);color:var(--ink);transition:.25s}
+.l15-part code{font:700 1.15rem var(--f-mono);color:var(--rose);overflow-wrap:anywhere}
+.l15-p-href code{color:var(--sky)}
+.l15-p-text code{unicode-bidi:plaintext;font-family:var(--f-display);color:var(--ink);text-align:center}
+.l15-lab{color:var(--ink-3);font-size:.76rem;line-height:1.3;text-align:center;unicode-bidi:plaintext}
+.l15-part.l15-on{border-style:solid;border-color:var(--teal);background:rgba(79,216,196,.14)}
+.l15-part.l15-on .l15-lab{color:var(--teal);font-weight:600}
+
+/* ---------- 7 · four links ---------- */
+.l15-checks li.l15-ok{border-color:var(--teal);background:rgba(79,216,196,.14);color:var(--teal)}
+.l15-checks li.l15-ok::before{content:"✓ "}
+
+/* ---------- 8 · two linked pages ---------- */
+.l15-ftabs{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.l15-ftab{min-height:44px;padding:0 14px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);color:var(--ink-2);font:600 .9rem var(--f-mono)}
+.l15-ftab.l15-on{background:#0d1226;border-color:var(--gold);color:var(--gold)}
+.l15-ftab.l15-done::after{content:" ✓";color:var(--teal)}
+/* both editors share the one phone below them, so their own (empty) preview column goes */
+.l15-two .ck-view{display:none}
+.l15-two .ck{grid-template-columns:minmax(0,1fr)}
+.chip.l15-trip.l15-done{border-color:var(--teal);background:rgba(79,216,196,.14);color:var(--teal)}
+.chip.l15-trip.l15-done::before{content:"✓"}
+
+/* ---------- 9 · paths ---------- */
+.l15-game{display:flex;flex-direction:column;gap:12px}
+.l15-treebox{align-self:center;width:min(100%,360px)}
+.l15-tree{direction:ltr;text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 6px;border-radius:14px;background:var(--deep);border:1px solid var(--line);font:400 .95rem/1.4 var(--f-mono)}
+.l15-row{display:flex;align-items:center;gap:6px;min-height:30px;padding:2px 8px;border-radius:8px;color:var(--ink-2)}
+.l15-row i{font-style:normal}
+.l15-row b{margin-left:auto;unicode-bidi:plaintext;font:700 .78rem var(--f-body);white-space:nowrap}
+.l15-row.l15-here{background:rgba(134,189,255,.16);color:var(--sky)}
+.l15-row.l15-goal{background:rgba(255,198,92,.16);color:var(--gold)}
+.l15-built{direction:ltr;align-self:center;width:min(100%,320px);min-height:52px;display:grid;place-items:center;padding:8px 14px;border-radius:12px;background:#0d1226;border:1.5px dashed var(--gold)}
+.l15-built code{font:700 1.2rem var(--f-mono);color:var(--gold);overflow-wrap:anywhere}
+.l15-built .hint{direction:rtl;unicode-bidi:plaintext;color:var(--ink-3);font-size:.9rem}
+.l15-pieces{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.l15-piece{min-height:44px;padding:0 12px;border-radius:12px;background:#1b2150;border:1px solid var(--line);border-bottom-width:3px;color:var(--sky);font:700 1rem var(--f-mono)}
+.l15-piece:active{transform:translateY(2px);border-bottom-width:1px}
+
+/* ---------- 10 · 12 · the images folder and the broken picture mystery ---------- */
+.l15-folder{align-self:center;width:min(100%,520px);padding:10px;border-radius:16px;background:rgba(255,198,92,.07);border:1.5px solid rgba(255,198,92,.4)}
+.l15-ftop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-weight:700;color:var(--gold)}
+.l15-ftop .ltr{font-family:var(--f-mono)}
+.l15-ftop small{color:var(--ink-3);font-weight:400;font-size:.8rem}
+.l15-thumbs{direction:ltr;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.l15-thumb{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.l15-thumb img{width:100%;aspect-ratio:8/5;object-fit:contain;border-radius:8px;background:#fff}
+.l15-thumb figcaption{font:400 .72rem var(--f-mono);color:var(--ink-2);overflow-wrap:anywhere;text-align:center}
+.l15-case{align-self:center;width:min(100%,520px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.l15-casetop{grid-column:1/-1;text-align:center;font-weight:700;color:var(--rose)}
+.l15-casetop b{font-family:var(--f-mono)}
+.l15-clue{min-width:0;min-height:44px;display:grid;place-items:center;padding:6px;border-radius:10px;background:var(--glass-2);border:1px dashed var(--line);font-size:.8rem;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.l15-clue.l15-done{border-style:solid;border-color:var(--teal);background:rgba(79,216,196,.14);color:var(--teal)}
+
+/* ---------- 11 · alt text ---------- */
+.l15-qpic{display:flex;flex-direction:column;align-items:center;gap:8px}
+.l15-qpic img{width:min(100%,200px);border-radius:10px}
+
+/* code shows every character as typed (no font ligatures): after the font shorthands above, which reset it */
+.l15-kind code,.l15-part code,.l15-built code,.l15-piece,.l15-tree,.l15-ftab,.l15-url,.l15-page .l15-code,.l15-thumb figcaption{font-variant-ligatures:none}
+
+@media (max-width:560px){
+  .l15-part{min-height:58px;padding:6px 8px}
+  .l15-part code{font-size:1rem}
+  .l15-lab{font-size:.72rem}
+  .l15-kind{min-width:84px}
+}

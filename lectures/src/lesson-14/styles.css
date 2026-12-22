@@ -1,0 +1,73 @@
+/* ===== lesson 14: the skeleton. Every class here starts with l14- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* things this lesson hides and shows again (q-card, film-quiz, btn and the l14 boxes all set a display) */
+#stage [hidden]{display:none!important}
+
+/* ---------- small shared bits ---------- */
+.l14-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l14-topics{align-self:center;justify-content:center;align-items:center}
+.l14-topics .pick{min-height:44px}
+.l14-step{max-width:60ch;margin-inline:auto;font-size:1rem;line-height:1.8;text-wrap:balance}
+
+/* ---------- 3 · front end and back end ---------- */
+.b-l14f{--c:var(--sky)} .b-l14b{--c:var(--violet)}
+
+/* ---------- 4 · the anatomy of a tag ---------- */
+.l14-anat{direction:ltr;align-self:center;width:min(100%,460px);display:flex;justify-content:center;gap:8px}
+.l14-part{flex:1 1 0;min-width:0;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 12px;border-radius:14px;background:var(--glass-2);border:1.5px dashed var(--line);transition:.25s}
+.l14-part code{font:700 1.35rem var(--f-mono);color:var(--rose)}
+.l14-text{flex-grow:1.5}
+.l14-text code{unicode-bidi:plaintext;font-family:var(--f-display);color:var(--ink);text-align:center}
+.l14-lab{color:var(--ink-3);font-size:.78rem;line-height:1.3;text-align:center}
+.l14-part.l14-on{border-style:solid;border-color:var(--teal);background:rgba(79,216,196,.14)}
+.l14-part.l14-on .l14-lab{color:var(--teal);font-weight:600}
+.l14-brace{align-self:center;width:min(100%,420px);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--gold);font-weight:700;animation:pop .45s}
+.l14-brace i{display:block;width:100%;height:12px;border:2px solid var(--gold);border-top:0;border-radius:0 0 12px 12px}
+.l14-ask{min-height:3.2em;text-align:center}
+
+/* ---------- 6 · headings ---------- */
+.l14-chips{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.l14-chip{min-width:64px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);color:var(--rose);font:700 1.1rem var(--f-mono);transition:.2s}
+.l14-chip.l14-on{border-color:var(--teal);background:rgba(79,216,196,.14);color:var(--teal)}
+.l14-codebox{align-self:center;width:min(100%,560px)}
+
+/* ---------- 8 · the skeleton ---------- */
+.tea.l14-build{grid-template-columns:minmax(0,1fr)}
+.l14-build .panel{padding:12px}
+.l14-line{min-height:44px;padding:.35em .8em}
+.l14-line code{direction:ltr;unicode-bidi:isolate;text-align:left;font:500 .95rem/1.5 var(--f-mono);color:var(--gold);overflow-wrap:anywhere}
+.l14-pool{direction:ltr;flex-direction:row;flex-wrap:wrap}
+.l14-pool .l14-line{width:auto}
+.l14-pool .hint,.l14-prog .hint{width:100%;margin:0;unicode-bidi:plaintext;text-align:center}
+.l14-prog{direction:ltr}
+/* the nest: boxes inside boxes */
+.l14-box{direction:ltr;display:flex;flex-direction:column;gap:6px;padding:8px 10px 6px;border-radius:12px;border:2px solid var(--c);background:rgba(255,255,255,.04);text-align:left}
+.l14-box>b{font:700 .95rem var(--f-mono);color:var(--c)}
+.l14-box>span{font:400 .85rem var(--f-mono);color:var(--ink-2);padding-left:8px;overflow-wrap:anywhere}
+.l14-box>small{direction:rtl;unicode-bidi:plaintext;align-self:flex-end;color:var(--c);font-size:.8rem}
+.l14-bhtml{--c:var(--gold);align-self:center;width:min(100%,420px)}
+.l14-bhead{--c:var(--sky)}
+.l14-bbody{--c:var(--teal)}
+
+/* ---------- 9 · the race ---------- */
+.l14-race{display:flex;flex-direction:column;gap:10px}
+.l14-times .chip{font-size:.85rem}
+
+/* ---------- 12 · the Bug Jar ---------- */
+.l14-jar{align-self:center;width:min(100%,460px);display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:18px 18px 22px 22px;background:linear-gradient(180deg,rgba(134,189,255,.14),rgba(79,216,196,.08));border:2px solid rgba(134,189,255,.5);animation:pop .45s}
+.l14-jartop{text-align:center;font-weight:700;color:var(--sky)}
+.l14-jartop .ltr{font-family:var(--f-mono)}
+.l14-jarline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:start;padding:6px 8px;border-radius:10px;background:var(--deep);font-size:.92rem;line-height:1.6}
+.l14-jarline i{grid-row:span 2;font-style:normal;font-size:1.3rem;line-height:1.3}
+.l14-jarline b{color:var(--gold);font-size:.85rem}
+
+/* code shows every character as typed (no font ligatures): after the font shorthands above, which reset it */
+.l14-part code,.l14-chip,.l14-line code,.l14-box>b,.l14-box>span{font-variant-ligatures:none}
+.l14-line code{font-family:"JetBrains Mono","IBM Plex Sans Arabic",Consolas,monospace}
+
+@media (max-width:560px){
+  .l14-part{min-height:64px;padding:6px}
+  .l14-part code{font-size:1.15rem}
+  .l14-lab{font-size:.72rem}
+  .l14-chip{min-width:56px}
+}

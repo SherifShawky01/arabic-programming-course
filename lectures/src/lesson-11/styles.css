@@ -1,0 +1,85 @@
+/* ===== lesson 11 · trace, search and sort. Every class starts with l11- ===== */
+.l11-en{direction:ltr;unicode-bidi:isolate;font-family:var(--f-mono);font-size:.92em;color:var(--gold)}
+.l11-mono{font-family:var(--f-mono)}
+.l11-wrap,.l11-board,.l11-trace,.l11-ask,.l11-halve{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.l11-ask{text-align:center}
+.l11-num{width:7.5ch;text-align:center;font:700 1.25rem var(--f-mono);min-height:46px}
+.l11-num.okd{border-color:var(--teal);color:var(--teal)}
+.l11-numrow .btn,.l11-go,.l11-run,.l11-cut,.l11-yes,.l11-no,.l11-left,.l11-right{min-height:46px}
+#stage .scene[id^="scene-"] .opt{min-height:44px}
+
+/* ---------- pseudocode ---------- */
+.l11-code{width:min(100%,460px);display:flex;flex-direction:column;background:var(--deep);border:1px solid var(--line);border-radius:var(--r);padding:8px 6px;font:500 .9rem/1.5 var(--f-mono);text-align:left}
+.l11-ln{display:flex;align-items:center;gap:8px;width:100%;padding:3px 8px;border:1px solid transparent;border-radius:8px;background:none;text-align:left;white-space:pre;font:inherit;color:var(--ink)}
+.l11-ln i{flex:none;width:1.4em;text-align:right;font-style:normal;font-size:.75em;color:var(--ink-3)}
+.l11-ln span{min-width:0;white-space:pre-wrap}
+.l11-ln.on{background:rgba(255,198,92,.18);border-color:var(--gold);color:#fff}
+.l11-code.pick .l11-ln{cursor:default}
+.l11-code.hot .l11-ln{min-height:44px;border-color:var(--line);margin-block:2px;cursor:pointer}
+.l11-ln.bad{background:rgba(255,125,146,.18);border-color:var(--rose)!important;color:var(--rose)}
+.l11-ln.fix{background:rgba(79,216,196,.16);border-color:var(--teal)!important;color:var(--teal)}
+.l11-lit{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-inline:auto;padding:.2em .8em;border-radius:10px;background:rgba(255,198,92,.14);border:1px solid rgba(255,198,92,.5);font:600 .95rem/1.7 var(--f-mono);color:#fff;white-space:pre-wrap}
+.q-text .l11-lit{display:block;width:fit-content;margin-top:8px}
+
+/* ---------- the trace table ---------- */
+.l11-tt{width:min(100%,460px);border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--glass);font:600 1rem/1.5 "JetBrains Mono","IBM Plex Sans Arabic",Consolas,"Segoe UI",Tahoma,monospace;text-align:center}
+.l11-tt th{padding:6px 1px;background:rgba(255,198,92,.16);color:var(--gold);font-size:.8rem;white-space:nowrap}
+.l11-tt td{height:36px;padding:3px 2px;border-top:1px solid var(--line)}
+.l11-tt th+th,.l11-tt td+td{border-left:1px solid var(--line)}
+.l11-tt .l11-step{width:24%;font:500 .8rem var(--f-body);color:var(--ink-2)}
+.l11-tt td.old{color:var(--ink-3)}
+.l11-tt td.new{color:var(--teal)}
+.l11-tt td.bad{color:var(--rose);font-weight:800}
+.l11-tt td.ask{color:var(--gold);background:rgba(255,198,92,.2);box-shadow:inset 0 0 0 2px var(--gold)}
+.l11-tt td.in,.l11-count b.in,.l11-big.in,.l11-range.in{animation:pop .45s}
+
+/* ---------- number cards ---------- */
+.l11-cards{display:grid;gap:6px;width:100%;max-width:460px}
+.l11-cards.c4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:300px}
+.l11-cards.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.l11-cards.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.l11-cards.c7{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.l11-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:64px;padding:4px 0 2px;border-radius:10px;border:1px solid rgba(255,198,92,.55);
+  background:repeating-linear-gradient(45deg,#2b2f66 0 6px,#232757 6px 12px);color:var(--gold);transition:opacity .3s,transform .2s}
+.l11-card b{font:700 1.25rem/1.2 var(--f-mono)}
+.l11-card small{font:500 .68rem/1.2 var(--f-mono);color:var(--ink-3)}
+.l11-card.open{background:#f6f0e4;border-color:#f6f0e4;color:#1b1740}
+.l11-card.open small{color:#6a6590}
+.l11-card.out{opacity:.22}
+.l11-card.open.out{opacity:.5}
+.l11-card.hit{background:var(--teal);border-color:#fff;color:#062b26;box-shadow:0 0 22px -2px var(--teal);opacity:1}
+.l11-card.hit small{color:#0d4a42}
+.l11-row .l11-card{min-height:58px}
+.l11-row .l11-card b{font-size:1.4rem}
+.l11-card.pair{outline:3px solid var(--gold);outline-offset:1px;transform:translateY(-6px)}
+.l11-card.moved{animation:pop .4s}
+.l11-count{font-weight:700}
+.l11-count b{display:inline-block;min-width:1.4em;color:var(--gold);font:700 1.2rem var(--f-mono)}
+.l11-lr{display:flex;gap:8px;justify-content:center;width:100%}
+.l11-lr .btn{flex:1;max-width:210px;padding-inline:.5em}
+
+/* ---------- halving ---------- */
+.l11-vs{display:flex;flex-direction:column;gap:6px;align-self:center;padding:10px 16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);font-weight:600}
+.l11-vs b{color:var(--gold);font-family:var(--f-mono)}
+.l11-bigbox{display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.l11-big{font:800 clamp(2.2rem,11vw,3.4rem)/1.2 var(--f-mono);color:var(--gold)}
+.l11-bigbox small{color:var(--ink-2)}
+.l11-trail{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%;min-height:1.6em}
+.l11-trail span{padding:0 .55em;border-radius:99px;background:var(--glass);border:1px solid var(--line);font:500 .8rem/1.8 var(--f-mono);color:var(--ink-2)}
+.l11-trail span.hit{border-color:var(--teal);color:var(--teal)}
+
+/* ---------- bubble sort log ---------- */
+.l11-log{display:flex;flex-direction:column;gap:6px;width:min(100%,460px);align-self:center}
+.l11-logline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;padding:6px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-size:.9rem;animation:pop .4s}
+.l11-logline b{font:700 1.05rem var(--f-mono);color:var(--gold);white-space:pre}
+.l11-logline em{font-style:normal;color:var(--ink-2)}
+.l11-logline em.zero{color:var(--teal);font-weight:700}
+
+/* code is read character by character: <= must stay two characters (this comes after every font shorthand above) */
+.l11-en,.l11-code,.l11-ln,.l11-lit,.l11-tt,.l11-mono,.l11-card b,.kb,.opt .ltr{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+@media (max-width:560px){
+  .l11-code{font-size:.84rem}
+  .l11-cards.c7 .l11-card b{font-size:1.1rem}
+  .l11-tt{font-size:.95rem}
+}

@@ -1,0 +1,14 @@
+node_modules/
+.vercel/
+.env*
+!.env.example
+# built by lectures/build.py
+lectures/build/
+lectures/site/
+lectures/Mazen-*.html
+lectures/tests/shots/
+__pycache__/
+# built by npm run build:client
+platform/vercel/public/blob-client.js
+# built by lectures/build.py + platform/publish.py
+platform/vercel/public/lectures/

@@ -1,0 +1,138 @@
+/* ===== lesson 12: the mock exam. Every class here starts with l12- (or is scoped under one, or under this lesson's scene ids), so nothing clashes with the shared sheets. ===== */
+
+/* ---------- small shared bits ---------- */
+.l12-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l12-en.gold{opacity:1;white-space:nowrap}
+.l12-step{font-weight:600;color:var(--gold);text-align:center}
+/* an exam question: English on top, the Arabic under it */
+.l12-q{display:flex;flex-direction:column;gap:4px;width:100%;text-align:center}
+.l12-qen{font:700 1.12rem/1.55 var(--f-body);color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.l12-qar{font:500 .95rem/1.6 var(--f-body);color:var(--ink-2);text-align:center;text-wrap:balance}
+/* an answer: English on top, the Arabic small under it */
+.l12-o{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.45}
+.l12-o b{font-weight:700;overflow-wrap:anywhere}
+.l12-o small{font-weight:500;font-size:.8rem;color:var(--ink-3)}
+.opt.right .l12-o small{color:var(--teal)}
+/* long answers sit one under the other, full width */
+#scene-four .opts,#scene-answer .opts,.opts.l12-stackopts{flex-direction:column;align-items:stretch;width:100%}
+#scene-four .opt,#scene-answer .opt,.l12-stackopts .opt{min-height:48px;padding:.5em .9em}
+
+/* ---------- word chips (read the question, true or false) ---------- */
+.l12-words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%}
+.l12-w{min-height:44px;padding:.3em .8em;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);font:600 1.05rem var(--f-body);transition:.2s}
+.l12-w.l12-cmd{background:rgba(255,198,92,.18);border-color:var(--gold);color:var(--gold);text-decoration:underline 3px var(--gold);text-underline-offset:6px}
+.l12-w.l12-top{background:rgba(79,216,196,.16);border-color:var(--teal);color:var(--teal);text-decoration:underline 3px var(--teal);text-underline-offset:6px}
+.l12-w.l12-fixed{border-color:var(--teal);background:rgba(79,216,196,.16)}
+.l12-w.l12-fixed s{color:var(--rose)} .l12-w.l12-fixed b{color:var(--teal)}
+.l12-words.l12-quiet .l12-w{cursor:default}
+.l12-words.l12-allok .l12-w{border-color:var(--teal)}
+.l12-end{font:700 1.2rem var(--f-body);color:var(--ink-3)}
+.l12-tfrow .btn{min-width:8.5em;min-height:46px}
+.l12-tfrow .btn.l12-sel{border-color:var(--teal);color:var(--teal);background:rgba(79,216,196,.16)}
+
+/* ---------- 2 · one fact, four ways ---------- */
+.l12-kinds{align-self:center;width:min(100%,560px);display:flex;flex-direction:column;gap:6px}
+.l12-kind{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-size:.9rem;animation:rise .5s both}
+.l12-kind b{flex:none;min-width:7.5em;font:700 .9rem var(--f-mono);color:var(--gold);text-align:start}
+
+/* ---------- 5 · multiple choice: cross out two ---------- */
+.l12-mc{width:100%;display:flex;flex-direction:column;gap:8px}
+.l12-c{min-height:52px;padding:.4em 1em;border-radius:14px;background:var(--glass-2);border:1px solid var(--line);transition:.25s}
+.l12-c.l12-x{opacity:.45;border-style:dashed;border-color:var(--rose);text-decoration:line-through 2px var(--rose)}
+.l12-c.l12-x .l12-o b{text-decoration:line-through 2px var(--rose)}
+.l12-c.right{background:rgba(79,216,196,.2);border-color:var(--teal);color:var(--teal)}
+
+/* ---------- 7 · six lessons on one map ---------- */
+.bins.l12-six{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.l12-six .bin{min-height:108px;padding:10px 4px}
+.l12-six .bin b{font-size:1rem}
+.l12-six .bin small{font-size:.78rem;line-height:1.4;text-align:center}
+.l12-six .bin-items{font-size:1.2rem}
+.b-l12b2{--c:var(--sky)} .b-l12b3{--c:var(--teal)} .b-l12b4{--c:var(--gold)} .b-l12b6{--c:var(--violet)} .b-l12b7{--c:var(--rose)} .b-l12b8{--c:#9be37a}
+.b-l12lan{--c:var(--teal)} .b-l12wan{--c:var(--sky)}
+#scene-lessons .sort-card,#scene-lanwan .sort-card{max-width:100%;min-height:4.6em;padding:10px 16px;gap:12px;font-size:1.02rem;line-height:1.55}
+#scene-lessons .sort-card i,#scene-lanwan .sort-card i{font-size:2rem}
+#scene-lessons .sort-card small,#scene-lanwan .sort-card small{white-space:nowrap}
+
+/* ---------- 8 · ROM: three memories and a power cut ---------- */
+.l12-mems{align-self:center;width:min(100%,600px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;transition:filter .5s}
+.l12-mem{--c:var(--sky);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:178px;padding:10px 6px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);border-top:3px solid var(--c);text-align:center;transition:.4s}
+.l12-mem.l12-sto{--c:var(--violet)} .l12-mem.l12-rom{--c:var(--gold)}
+.l12-mem>b{font:700 1.1rem var(--f-mono);color:var(--c)}
+.l12-mem>small{font-size:.76rem;line-height:1.4;color:var(--ink-2)}
+.l12-mitems{display:flex;flex-direction:column;gap:4px;width:100%;margin-top:6px}
+.l12-mitem{direction:ltr;padding:2px 4px;border-radius:8px;background:rgba(255,255,255,.08);font-size:.74rem;line-height:1.5;overflow-wrap:anywhere;transition:opacity .8s,transform .8s}
+.l12-mitem.l12-gone{opacity:0;transform:translateY(16px) scale(.8)}
+.l12-mitem.l12-new{background:rgba(134,189,255,.22);animation:pop .5s}
+.l12-empty{color:var(--ink-3);font-size:.82rem}
+.l12-mems.l12-dark .l12-mem{filter:brightness(.55)}
+.l12-mems.l12-dark .l12-mem.l12-kept{filter:none;box-shadow:0 0 22px -6px var(--c);border-color:var(--c)}
+.l12-mem.l12-run{box-shadow:0 0 26px -2px var(--c);border-color:var(--c);transform:scale(1.04)}
+.l12-bub{align-self:center;max-width:min(100%,520px);min-height:3.6em;display:grid;place-items:center;text-align:center;font-size:.95rem}
+
+/* ---------- 10 and 11 · the abbreviation race ---------- */
+.l12-race{align-self:center;width:min(100%,560px);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.l12-abbr{font:700 clamp(2.6rem,12vw,3.6rem)/1.15 var(--f-mono);color:var(--gold);letter-spacing:.08em;text-shadow:0 0 30px rgba(255,198,92,.45)}
+.l12-fullslot{min-height:1.6em}
+.l12-full{font:600 1.05rem var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.l12-full b,.l12-srow span b{color:var(--gold);font-size:1.15em}
+.l12-rrow{width:100%;display:flex;flex-direction:column;gap:8px}
+.l12-rrow .opts{flex-direction:column;align-items:stretch}
+.l12-rrow .opt{min-height:46px;padding:.45em .8em;line-height:1.5}
+.l12-clock,.l12-timer{font:700 .95rem var(--f-mono)}
+.l12-timer.l12-late{border-color:var(--rose);color:var(--rose);font-family:var(--f-body)}
+.l12-sum{align-self:center;width:min(100%,560px);display:flex;flex-direction:column;gap:6px}
+.l12-srow{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 10px;align-items:center;padding:6px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.l12-srow b{grid-row:span 2;font:700 1.05rem var(--f-mono);color:var(--gold);text-align:center}
+.l12-srow span{font-size:.92rem;text-align:start;overflow-wrap:anywhere}
+.l12-srow small{color:var(--ink-2);font-size:.8rem;text-align:start}
+
+/* ---------- 12 · the mock paper ---------- */
+.l12-pane{display:flex;flex-direction:column;gap:12px}
+.l12-ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.l12-ptop b{font:700 1rem var(--f-display)}
+.l12-track{height:8px}
+.l12-track i{background:linear-gradient(90deg,var(--gold-2),var(--gold))}
+.l12-sheet{align-self:center;width:min(100%,600px);display:flex;flex-direction:column;align-items:center;gap:12px;background:rgba(253,252,246,.06)}
+.l12-picks{width:100%;display:flex;flex-direction:column;gap:8px}
+.l12-pick{min-height:52px;padding:.45em 1em;border-radius:14px;background:var(--glass-2);border:1.5px solid var(--line);transition:.15s}
+.l12-pick.l12-sel{border-color:var(--gold);background:rgba(255,198,92,.18);box-shadow:0 0 18px -6px var(--gold)}
+.l12-pick.l12-sel .l12-o b{color:var(--gold)}
+.l12-go{min-width:10em;min-height:46px}
+.l12-score{align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 30px;border-radius:var(--r-lg);background:rgba(255,125,146,.1);border:1px solid rgba(255,125,146,.5);text-align:center}
+.l12-score b{font:700 2.6rem/1.2 var(--f-mono);color:var(--rose)}
+.l12-score.l12-pass{background:rgba(79,216,196,.12);border-color:var(--teal)}
+.l12-score.l12-pass b{color:var(--teal)}
+.l12-weak{align-self:center;width:min(100%,600px);display:flex;flex-direction:column;gap:6px;padding:14px}
+.l12-wrow{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:12px;background:rgba(255,125,146,.08);border:1px solid rgba(255,125,146,.35)}
+.l12-wrow.l12-okd{background:rgba(79,216,196,.1);border-color:rgba(79,216,196,.5)}
+.l12-les{flex:none;padding:.05em .6em;border-radius:99px;background:rgba(255,198,92,.16);color:var(--gold);font-size:.78rem;font-weight:700;white-space:nowrap}
+.l12-wq{flex:1;min-width:0;font-size:.82rem;line-height:1.45;text-align:left;overflow-wrap:anywhere}
+.l12-wrow i{flex:none;font-style:normal;font-weight:700;color:var(--rose)}
+.l12-wrow.l12-okd i{color:var(--teal)}
+.l12-weakest{margin-top:4px;font-size:.9rem;font-weight:600;color:var(--gold);text-align:center}
+.l12-fix{width:min(100%,600px)}
+
+/* ---------- 13 · the English corner ---------- */
+.l12-sent{width:100%;min-height:3em;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:10px;border-radius:var(--r);background:var(--deep);border:1px solid var(--line);font:600 1.05rem/1.5 var(--f-body)}
+.l12-sent.l12-done{border-color:var(--teal);box-shadow:0 0 22px -8px var(--teal)}
+.l12-put{padding:.05em .5em;border-radius:8px;background:rgba(79,216,196,.16);color:var(--teal)}
+.l12-put.l12-new{animation:pop .35s}
+.l12-blank{padding:.05em .5em;border-radius:8px;border:1px dashed var(--line);color:var(--ink-3)}
+.l12-tiles{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.l12-tile{min-height:46px;padding:.35em .9em;border-radius:12px;background:rgba(134,189,255,.16);border:1px solid rgba(134,189,255,.55);color:var(--ink);font:600 .98rem var(--f-body);transition:.2s}
+.l12-tile.l12-used{opacity:.25;border-style:dashed}
+.l12-tiles.l12-spent .l12-tile:not(.l12-used){opacity:.35}
+
+/* ---------- a phone ---------- */
+@media (max-width:560px){
+  .l12-qen{font-size:1.04rem}
+  .l12-mem{min-height:168px;padding:8px 4px}
+  .l12-mem>b{font-size:1rem}
+  .l12-six .bin{min-height:100px;padding:8px 2px}
+  .l12-six .bin b{font-size:.92rem}
+  .l12-six .bin em{font-size:.68rem}
+  #scene-lessons .sort-card,#scene-lanwan .sort-card{font-size:.95rem;padding:8px 12px}
+  .l12-kind b{min-width:6.4em;font-size:.8rem}
+  .l12-score{padding:12px 22px}
+}

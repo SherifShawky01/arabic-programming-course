@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- an iPhone zooms the whole page in when a text box with small letters is tapped (also a box inside a lecture);
+     maximum-scale stops that, and pinch zoom still works there -->
+<script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))document.querySelector('meta[name=viewport]').content+=',maximum-scale=1'</script>
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg1:#0a0f2c; --bg2:#1a1d4a; --bg3:#3b2a5e; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+    --ink:#f4f1e8; --soft:#b9b7cf; --gold:#ffc65c; --ok:#5fd4a0; --bad:#ff8a8a; --blue:#8fc7ff; --r:16px; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body { font-family:"Tajawal","Segoe UI",Tahoma,sans-serif; color:var(--ink); font-size:17px; line-height:1.7;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 32%, #ffe9b8 50%, transparent 51%), radial-gradient(1px 1px at 33% 41%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 24%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 6% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 93% 71%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 44% 83%, #ffe9b8 50%, transparent 51%),
+      linear-gradient(180deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    background-attachment:fixed; }
+  .wrap { max-width:920px; margin:0 auto; padding:16px 16px 60px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+  h1 { font-size:1.7rem; margin:.2em 0; } h2 { font-size:1.25rem; margin:1.4em 0 .5em; color:var(--gold); } h3 { font-size:1.15rem; margin:1.1em 0 .3em; color:var(--gold); } h4 { margin:1em 0 .2em; }
+  p { margin:.5em 0; } a { color:var(--blue); }
+  .muted { color:var(--soft); } .small { font-size:.88rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; backdrop-filter:blur(6px); }
+  .bar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 0 14px; }
+  .bar .brand { font-weight:800; font-size:1.15rem; margin-inline-end:auto; }
+  .brand b { color:var(--gold); }
+  button, .btn { font:inherit; cursor:pointer; border:1px solid var(--line); background:rgba(255,255,255,.09); color:var(--ink); border-radius:12px; padding:.5em 1em; min-height:44px; }
+  button:hover { background:rgba(255,255,255,.16); }
+  html, button, a, input, select, textarea, label { touch-action:manipulation; } /* two quick taps are not a zoom on an iPhone */
+  button.gold { background:var(--gold); color:#2a1d00; border-color:var(--gold); font-weight:700; }
+  button.ghost { background:transparent; }
+  button.danger { color:var(--bad); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  input, textarea, select { font:inherit; width:100%; color:var(--ink); background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:12px; padding:.6em .8em; }
+  textarea { min-height:110px; resize:vertical; }
+  input[type=checkbox], input[type=radio] { width:22px; height:22px; flex:none; accent-color:var(--gold); }
+  input[type=file] { padding:.45em; }
+  label { display:block; margin:.7em 0 .25em; font-weight:500; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .chip { display:inline-block; font-size:.8rem; padding:.1em .7em; border-radius:99px; border:1px solid var(--line); white-space:nowrap; }
+  .chip.gold { color:var(--gold); border-color:rgba(255,198,92,.5); } .chip.ok { color:var(--ok); border-color:rgba(95,212,160,.5); } .chip.bad { color:var(--bad); border-color:rgba(255,138,138,.5); }
+
+  .login { max-width:420px; margin:12vh auto 0; text-align:center; }
+  .login .moon { font-size:3rem; }
+  .progress { height:12px; background:rgba(0,0,0,.3); border-radius:99px; overflow:hidden; margin:.6em 0; }
+  .progress i { display:block; height:100%; background:linear-gradient(90deg,#ffb347,var(--gold)); border-radius:99px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .tile { text-align:start; display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:var(--r); min-height:76px; }
+  .tile .num { flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:800; background:rgba(255,255,255,.1); }
+  .tile.star .num { background:var(--gold); color:#2a1d00; }
+  .tile.next { border-color:var(--gold); box-shadow:0 0 0 2px rgba(255,198,92,.25); }
+  .tile.locked { opacity:.5; }
+  .tile .t { font-weight:700; line-height:1.4; } .tile .e { font-size:.8rem; color:var(--soft); }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0; }
+  .tabs button[aria-selected=true] { background:var(--gold); color:#2a1d00; border-color:var(--gold); font-weight:700; }
+  .notes p { margin:.6em 0; } .notes ul { margin:.4em 0; padding-inline-start:1.3em; }
+  .notes blockquote { margin:.8em 0; padding:.6em 1em; border-inline-start:4px solid var(--gold); background:rgba(255,198,92,.09); border-radius:8px; }
+  code, pre { font-family:Consolas,"Courier New",monospace; background:rgba(0,0,0,.4); border-radius:6px; }
+  code { padding:.05em .4em; direction:ltr; unicode-bidi:isolate; display:inline-block; }
+  pre { padding:12px; overflow:auto; direction:ltr; text-align:left; white-space:pre; }
+  table { width:100%; border-collapse:collapse; } th, td { text-align:start; padding:.5em .6em; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--gold); font-weight:700; }
+  .scroll { overflow-x:auto; }
+  .video { margin-bottom:12px; } .video .frame { position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin-top:8px; }
+  .video .frame img, .video .frame iframe, .video .frame > div { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
+  .video .play { position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; background:var(--gold); color:#2a1d00; font-size:1.6rem; border:0; }
+  .item { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid var(--line); }
+  .pre { white-space:pre-wrap; }
+  .sub { margin-top:10px; } .feedback { margin-top:8px; padding:10px 12px; border-radius:12px; background:rgba(95,212,160,.1); border:1px solid rgba(95,212,160,.35); }
+  .admin { border-color:rgba(143,199,255,.45); margin-top:18px; } .admin h3 { color:var(--blue); margin-top:0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .stats b { display:block; font-size:1.5rem; color:var(--gold); }
+  #busy { position:fixed; inset:auto 0 0 0; height:4px; background:linear-gradient(90deg,transparent,var(--gold),transparent); background-size:40% 100%; background-repeat:no-repeat; animation:slide 1s linear infinite; display:none; }
+  @keyframes slide { from { background-position:-40% 0; } to { background-position:140% 0; } }
+  #toast { position:fixed; inset:auto 16px 20px 16px; margin:auto; max-width:480px; padding:12px 16px; border-radius:12px; background:#20244f; border:1px solid var(--line); display:none; text-align:center; z-index:9; }
+  .q { padding:14px 0; border-bottom:1px solid var(--line); } .q:last-of-type { border-bottom:0; }
+  .q .opt { display:flex; gap:10px; align-items:center; margin:.45em 0; font-weight:400; cursor:pointer; }
+  .q .pair { display:grid; grid-template-columns:minmax(96px,1fr) 2fr; gap:10px; align-items:center; margin:.45em 0; }
+  .mark { padding:6px 0; border-bottom:1px dashed var(--line); } .mark .good { color:var(--ok); } .mark .wrong { color:var(--bad); } .mark .wait { color:var(--gold); }
+  #toast.bad { border-color:var(--bad); } #toast.ok { border-color:var(--ok); }
+  @media (max-width:560px) { body { font-size:16px; } .wrap { padding:12px 12px 60px; } h1 { font-size:1.4rem; } }
+  @media (prefers-reduced-motion:reduce) { #busy { animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="busy"></div>
+<div id="toast" role="status"></div>
+<script src="/blob-client.js"></script>
+<script>
+/* ===== tiny helpers ===== */
+const PHASES = ['الرحلة', 'الحاسوب والشبكات والتفكير', 'حقيبة اختبارات المستوى الأول', 'HTML: هيكل الصفحة', 'CSS: الشكل والتصميم', 'JavaScript: البرمجة',
+  'JavaScript الحديثة والأصناف', 'jQuery و JSON و API', 'قواعد البيانات و SQL', 'قواعد بيانات متقدمة', 'PHP و MySQL', 'تطبيقات ويب حقيقية',
+  'هندسة البرمجيات', 'تجربة المستخدم', 'اختبار البرمجيات', 'Git و GitHub', 'السحابة', 'المشروع النهائي', 'دروس إضافية'];
+const EXTRA = PHASES.length - 1; /* lessons the admin adds later */
+const phaseName = p => (p < EXTRA ? 'المرحلة ' + p + ' · ' : '') + (PHASES[p] || PHASES[EXTRA]);
+const ACT = { login: 'دخل المنصة', lesson_open: 'فتح الدرس', notes_read: 'قرأ الشرح', terms_read: 'فتح المصطلحات', homework_read: 'فتح الواجب',
+  lecture_open: 'فتح المحاضرة التفاعلية', video_play: 'شغّل فيديو', video_watched: 'شاهد من الفيديو', file_open: 'فتح ملفًا', link_open: 'فتح رابطًا', homework_sent: 'سلّم الواجب' };
+const S = { pin: '', role: '', name: '', lessons: [], cleanup: [] };
+const app = document.getElementById('app');
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    const v = attrs[k];
+    if (v === false || v == null) continue;
+    if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else if (k === 'value') e.value = v;
+    else if (k === 'checked') e.checked = !!v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(9).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return e;
+}
+const ltr = t => h('span', { class: 'ltr' }, t);
+let busy = 0;
+function spin(d) { busy += d; document.getElementById('busy').style.display = busy > 0 ? 'block' : 'none'; }
+function call(action, data) {
+  spin(1);
+  return fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ pin: S.pin, action: action }, data || {})) })
+    .then(r => r.json())
+    .catch(() => ({ error: 'تعذّر الاتصال بالمنصة. تأكد من الإنترنت وحاول مرة أخرى.' }))
+    .then(r => { spin(-1); if (r && r.error) throw new Error(r.error); return r; });
+}
+let toastT;
+function toast(msg, kind) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = kind || ''; t.style.display = 'block';
+  clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = 'none'; }, 4500);
+}
+const oops = e => toast(e.message || String(e), 'bad');
+const isAdmin = () => S.role === 'admin';
+function when(iso) {
+  if (!iso) return '';
+  try { return new Date(iso).toLocaleString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return String(iso); }
+}
+function logAct(what, n, detail) { return isAdmin() ? Promise.resolve() : call('log', { what: what, n: n, detail: detail || '' }).catch(() => {}); }
+function store(v) { try { if (v === undefined) return localStorage.getItem('mazen-pin') || ''; v ? localStorage.setItem('mazen-pin', v) : localStorage.removeItem('mazen-pin'); } catch (e) { return ''; } }
+function show(...nodes) { S.cleanup.splice(0).forEach(f => { try { f(); } catch (e) {} }); app.replaceChildren(...nodes.flat(9).filter(x => x != null && x !== false)); scrollTo(0, 0); }
+/* Sends the chosen file straight to the file store and returns { name, path } for the server to save. */
+function sendFile(input, folder) {
+  const f = input.files && input.files[0];
+  if (!f) return Promise.resolve(null);
+  const MB = 1024 * 1024, max = isAdmin() ? 500 : 50;
+  if (f.size > max * MB) return Promise.reject(new Error('الملف أكبر من ' + max + ' ميغابايت. ارفعه على Google Drive أو يوتيوب ثم ضع الرابط.'));
+  const ext = (f.name.match(/\.[A-Za-z0-9]{1,8}$/) || [''])[0].toLowerCase();
+  spin(1);
+  return blobUpload(folder + '/' + Date.now() + ext, f, { access: 'private', handleUploadUrl: '/api/upload', clientPayload: JSON.stringify({ pin: S.pin }), multipart: f.size > 20 * MB })
+    .then(b => { spin(-1); return { name: f.name, path: b.pathname }; },
+      e => { spin(-1); console.error(e); throw new Error('تعذّر رفع الملف. تأكد من الإنترنت وحاول مرة أخرى.'); });
+}
+/* Stored files are private: the server hands out a link that works for ten minutes. */
+function openFile(kind, id) {
+  const w = window.open('', '_blank');
+  call('fileUrl', { kind: kind, id: id }).then(r => { if (w) w.location = r.url; else location.href = r.url; }).catch(e => { if (w) w.close(); oops(e); });
+}
+function fileLink(kind, id, label, onopen) {
+  return h('a', { href: '#', target: '_self', onclick: e => { e.preventDefault(); if (onopen) onopen(); openFile(kind, id); } }, label);
+}
+
+/* ===== notes: a small safe formatter (headings, lists, quotes, code, bold) ===== */
+function inline(text) {
+  return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).filter(Boolean).map(p =>
+    p[0] === '`' ? h('code', null, p.slice(1, -1)) : p.slice(0, 2) === '**' ? h('strong', null, p.slice(2, -2)) : p);
+}
+function renderNotes(src) {
+  const out = h('div', { class: 'notes' });
+  let list = null, code = null;
+  String(src || '').split(/\r?\n/).forEach(line => {
+    if (line.trim().slice(0, 3) === '```') { if (code) { out.append(h('pre', null, code.join('\n'))); code = null; } else code = []; return; }
+    if (code) { code.push(line); return; }
+    const li = line.match(/^\s*[-•]\s+(.*)/);
+    if (li) { if (!list) out.append(list = h('ul')); list.append(h('li', null, inline(li[1]))); return; }
+    list = null;
+    if (!line.trim()) return;
+    if (line.slice(0, 3) === '## ') out.append(h('h4', null, inline(line.slice(3))));
+    else if (line.slice(0, 2) === '# ') out.append(h('h3', null, inline(line.slice(2))));
+    else if (line.slice(0, 2) === '> ') out.append(h('blockquote', null, inline(line.slice(2))));
+    else out.append(h('p', null, inline(line)));
+  });
+  if (code) out.append(h('pre', null, code.join('\n')));
+  return out;
+}
+
+/* ===== login ===== */
+function viewLogin() {
+  const pin = h('input', { type: 'password', autocomplete: 'off', placeholder: 'رمز الدخول', 'aria-label': 'رمز الدخول' });
+  const go = () => {
+    S.pin = pin.value.trim();
+    if (!S.pin) return;
+    call('login').then(r => { S.role = r.role; S.name = r.name; store(S.pin); enter(); }).catch(e => { S.pin = ''; oops(e); });
+  };
+  pin.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  show(h('div', { class: 'login card' },
+    h('div', { class: 'moon' }, '🌙'), h('h1', null, 'منصة مازن'),
+    h('p', { class: 'muted' }, 'دروسك، فيديوهاتك، وواجباتك في مكان واحد.'),
+    pin, h('p', null, h('button', { class: 'gold', onclick: go }, 'دخول'))));
+  pin.focus();
+}
+function logout() { store(''); S.pin = S.role = ''; viewLogin(); }
+function topBar() {
+  return h('div', { class: 'bar' },
+    h('div', { class: 'brand' }, 'منصة ', h('b', null, S.name), ' ✦'),
+    isAdmin() && h('span', { class: 'chip gold' }, 'المشرف'),
+    h('button', { class: 'ghost', onclick: viewHome }, 'الدروس'),
+    isAdmin() && h('button', { class: 'ghost', onclick: viewInbox }, 'التسليمات'),
+    isAdmin() && h('button', { class: 'ghost', onclick: viewActivity }, 'نشاط الطالب'),
+    h('button', { class: 'ghost', onclick: logout }, 'خروج'));
+}
+
+/* ===== home: the map of lessons ===== */
+function viewHome() {
+  call('home').then(r => {
+    S.lessons = r.lessons;
+    const stars = r.lessons.filter(l => l.star).length, total = r.lessons.length;
+    const next = r.lessons.find(l => l.open && !l.star);
+    const groups = {};
+    r.lessons.forEach(l => { (groups[l.phase] = groups[l.phase] || []).push(l); });
+    const tile = l => {
+      const locked = !l.open && !isAdmin();
+      return h('button', { class: 'tile' + (l.star ? ' star' : '') + (locked ? ' locked' : '') + (next && next.n === l.n ? ' next' : ''), disabled: locked, onclick: () => viewLesson(l.n) },
+        h('span', { class: 'num' }, l.star ? '★' : locked ? '🔒' : l.n),
+        h('span', null, h('div', { class: 't' }, l.n + ' · ' + l.title_ar), h('div', { class: 'e ltr' }, l.title_en),
+          h('div', { class: 'row', style: 'gap:6px;margin-top:4px' },
+            isAdmin() && h('span', { class: 'chip ' + (l.open ? 'ok' : '') }, l.open ? 'مفتوح' : 'مقفل'),
+            l.sent > 0 && h('span', { class: 'chip ok' }, 'تم التسليم'),
+            isAdmin() && l.waiting > 0 && h('span', { class: 'chip bad' }, 'بانتظار مراجعتك'))));
+    };
+    const title = h('input', { placeholder: 'عنوان الدرس الجديد' });
+    show(topBar(),
+      h('div', { class: 'card' },
+        h('h1', null, isAdmin() ? 'لوحة المشرف' : 'أهلًا ' + S.name + ' 👋'),
+        h('div', null, 'النجوم: ', h('b', null, stars + ' من ' + total)),
+        h('div', { class: 'progress' }, h('i', { style: 'width:' + (total ? Math.round(stars / total * 100) : 0) + '%' })),
+        next && !isAdmin() && h('p', null, 'درسك التالي: ', h('button', { class: 'gold', onclick: () => viewLesson(next.n) }, next.n + ' · ' + next.title_ar))),
+      Object.keys(groups).map(Number).sort((a, b) => a - b).map(p => [
+        h('h2', null, phaseName(p)),
+        h('div', { class: 'tiles' }, groups[p].map(tile))]),
+      isAdmin() && h('div', { class: 'card admin' }, h('h3', null, 'إضافة درس جديد'),
+        h('div', { class: 'row' }, h('div', { style: 'flex:1;min-width:200px' }, title),
+          h('button', { onclick: () => call('addLesson', { title_ar: title.value }).then(x => viewLesson(x.n)).catch(oops) }, 'أضف'))));
+  }).catch(e => { if (!S.role) viewLogin(); oops(e); });
+}
+
+/* ===== one lesson ===== */
+function ytId(url) { const m = String(url).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m && m[1]; }
+function loadYT() {
+  if (window.YT || document.getElementById('yt-api')) return;
+  const s = document.createElement('script'); s.id = 'yt-api'; s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+}
+function mmss(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+function videoCard(m, n) {
+  const id = ytId(m.url);
+  const head = h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', null, m.title));
+  if (!id) return h('div', { class: 'video card' }, head, h('p', null, h('a', { href: m.url, onclick: () => logAct('video_play', n, m.title) }, 'افتح الفيديو')));
+  const frame = h('div', { class: 'frame' });
+  const start = () => {
+    logAct('video_play', n, m.title);
+    if (window.YT && YT.Player) {
+      const box = h('div'); frame.replaceChildren(box);
+      let t0 = 0, total = 0, sent = 0, player;
+      const flush = () => {
+        if (t0) { total += (Date.now() - t0) / 1000; t0 = 0; }
+        if (total - sent < 5) return;
+        sent = total;
+        let dur = 0; try { dur = player.getDuration(); } catch (e) {}
+        logAct('video_watched', n, m.title + ' · ' + mmss(total) + (dur ? ' من ' + mmss(dur) : ''));
+      };
+      player = new YT.Player(box, { videoId: id, playerVars: { autoplay: 1, rel: 0 },
+        events: { onStateChange: e => { if (e.data === 1) t0 = Date.now(); else if (e.data === 2 || e.data === 0) flush(); } } });
+      S.cleanup.push(flush);
+    } else {
+      frame.replaceChildren(h('iframe', { src: 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0', allow: 'autoplay; encrypted-media; fullscreen', allowfullscreen: true, title: m.title }));
+    }
+  };
+  frame.append(h('img', { src: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', alt: '' }), h('button', { class: 'play', onclick: start, 'aria-label': 'تشغيل: ' + m.title }, '▶'));
+  return h('div', { class: 'video card' }, head, frame,
+    h('p', { class: 'small' }, h('a', { href: 'https://www.youtube.com/watch?v=' + id, onclick: () => logAct('video_play', n, m.title + ' (يوتيوب)') }, 'افتحه في يوتيوب')));
+}
+
+/* The interactive lecture opens in this same tab (some browsers block new tabs), as its own pages, so the address shows
+   each station. Its «✕ الدرس» button comes back to /#lesson-N. The visit is logged first (a page change would cut it off). */
+function openLecture(m, n) {
+  const url = m.url;
+  Promise.race([logAct('lecture_open', n, m.title), new Promise(r => setTimeout(r, 1500))]).then(() => { location.href = url; });
+}
+
+function viewLesson(n, startTab) {
+  call('lesson', { n: n }).then(L => {
+    loadYT();
+    const seen = {};
+    const body = h('div');
+    const delBtn = m => isAdmin() && h('button', { class: 'danger small', onclick: () => { if (confirm('حذف «' + m.title + '»؟')) call('delMaterial', { id: m.id }).then(() => viewLesson(n, tab)).catch(oops); } }, 'حذف');
+    const lectures = L.materials.filter(m => m.type === 'lecture'), videos = L.materials.filter(m => m.type === 'video');
+    const files = L.materials.filter(m => m.type !== 'video' && m.type !== 'lecture');
+    let tab = startTab || 'notes';
+    const TABS = [['notes', 'الشرح'], ['terms', 'المصطلحات (' + L.terms.length + ')'], ['videos', 'الفيديوهات (' + videos.length + ')'], ['files', 'الملفات والروابط (' + files.length + ')'], ['hw', 'الواجب']];
+    const pages = {
+      notes: () => [h('div', { class: 'card' }, L.goal && h('blockquote', { style: 'margin:0 0 .8em;padding:.6em 1em;border-inline-start:4px solid var(--gold)' }, h('b', null, 'هدف الدرس: '), L.goal),
+        L.notes.trim() ? renderNotes(L.notes) : h('p', { class: 'muted' }, 'سيُضاف شرح هذا الدرس بعد المحاضرة.'))],
+      terms: () => [h('div', { class: 'card scroll' }, L.terms.length ? h('table', null, h('tr', null, h('th', null, 'بالإنجليزية'), h('th', null, 'المعنى بالعربية')),
+        L.terms.map(t => h('tr', null, h('td', null, ltr(t[0])), h('td', null, t[1])))) : h('p', { class: 'muted' }, 'لا توجد مصطلحات لهذا الدرس.'))],
+      videos: () => videos.length ? videos.map(m => h('div', null, videoCard(m, n), delBtn(m))) : [h('div', { class: 'card muted' }, 'لا توجد فيديوهات بعد.')],
+      files: () => [h('div', { class: 'card' }, files.length ? files.map(m => h('div', { class: 'item' },
+        m.url ? h('a', { href: m.url, onclick: () => logAct('link_open', n, m.title) }, '🔗 ' + m.title)
+          : fileLink('material', m.id, '📄 ' + m.title, () => logAct('file_open', n, m.title)), delBtn(m))) : h('p', { class: 'muted' }, 'لا توجد ملفات بعد.'))],
+      hw: () => homeworkPage(L, n)
+    };
+    const tabs = h('div', { class: 'tabs', role: 'tablist' });
+    const pick = k => {
+      tab = k;
+      tabs.replaceChildren(...TABS.map(([key, label]) => h('button', { role: 'tab', 'aria-selected': key === k ? 'true' : 'false', onclick: () => pick(key) }, label)));
+      body.replaceChildren(...pages[k]().filter(Boolean));
+      const what = { notes: 'notes_read', terms: 'terms_read', hw: 'homework_read' }[k];
+      if (what && !seen[k]) { seen[k] = 1; logAct(what, n, L.title_ar); }
+    };
+    show(topBar(),
+      h('div', { class: 'card' },
+        h('div', { class: 'row', style: 'justify-content:space-between' },
+          h('span', { class: 'chip' }, phaseName(L.phase)),
+          L.star ? h('span', { class: 'chip gold' }, '★ حصلت على النجمة') : h('span', { class: 'chip' }, '☆ النجمة تنتظرك')),
+        h('h1', null, 'الدرس ' + L.n + ' · ' + L.title_ar), h('div', { class: 'muted ltr' }, L.title_en),
+        /* the admin opens the lesson and its lecture for Mazen with one tap */
+        isAdmin() && h('p', { class: 'row' },
+          h('span', { class: 'chip' + (L.open ? ' gold' : '') }, L.open ? '✅ مفتوح: الطالب يراه' : '🔒 مقفل: الطالب لا يراه'),
+          h('button', { class: L.open ? 'small' : 'gold', onclick: () => call('setOpen', { n: n, open: !L.open }).then(() => viewLesson(n, tab)).catch(oops) },
+            L.open ? '🔒 اقفل الدرس' : '🔓 افتح الدرس للطالب (مع المحاضرة)')),
+        lectures.map(m => h('p', { class: 'row' }, h('button', { class: 'gold', onclick: () => openLecture(m, n) }, '🚀 ' + m.title),
+          isAdmin() && h('span', { class: 'chip' + (m.hidden ? '' : ' gold') }, m.hidden ? 'متوقفة: الطالب لا يراها' : 'تعمل: الطالب يراها'),
+          isAdmin() && h('button', { class: 'small', onclick: () => call('hideMaterial', { id: m.id, hidden: !m.hidden }).then(() => viewLesson(n, tab)).catch(oops) }, m.hidden ? '⏻ شغّلها' : '⏻ أوقفها'),
+          delBtn(m)))),
+      tabs, body, isAdmin() && adminPanel(L, n, () => tab));
+    pick(tab);
+  }).catch(oops);
+}
+
+/* The questions of a lesson's homework as a form. read() gives the answers in order, with null for a question left empty. */
+function quizForm(quiz) {
+  const fields = [];
+  let fileInput = null;
+  const blocks = quiz.map((q, i) => {
+    const parts = q.q.split(' — '); /* an English exam question and its Arabic translation: one line each */
+    const kids = [h('div', null, h('b', null, (i + 1) + ') '), h('span', { dir: 'auto' }, parts[0])),
+      parts.slice(1).map(t => h('div', { class: 'muted', dir: 'auto' }, t)), q.code && h('pre', null, q.code)];
+    if (q.type === 'choice') {
+      const radios = q.options.map((o, j) => h('input', { type: 'radio', name: 'q' + i, value: j }));
+      fields.push(() => { const r = radios.findIndex(x => x.checked); return r < 0 ? null : r; });
+      kids.push(q.options.map((o, j) => h('label', { class: 'opt' }, radios[j], h('span', null, o))));
+    } else if (q.type === 'fill') {
+      const box = h('input', { dir: 'auto', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'اكتب إجابتك', 'aria-label': 'إجابة السؤال ' + (i + 1) });
+      fields.push(() => box.value.trim() || null);
+      kids.push(h('p', null, box));
+    } else if (q.type === 'match') {
+      const picks = q.left.map(t => h('select', { 'aria-label': t }, h('option', { value: '' }, 'اختر…'), q.right.map(r => h('option', { value: r }, r))));
+      fields.push(() => picks.every(p => p.value) ? picks.map(p => p.value) : null);
+      kids.push(q.left.map((t, j) => h('div', { class: 'pair' }, ltr(t), picks[j])));
+    } else if (q.type === 'file') {
+      fileInput = h('input', { type: 'file', 'aria-label': 'ملف السؤال ' + (i + 1) });
+      fields.push(() => fileInput.files && fileInput.files[0] ? '' : null);
+      kids.push(h('p', null, fileInput));
+    } else {
+      const box = h('textarea', { dir: 'auto', placeholder: 'اكتب إجابتك هنا…', 'aria-label': 'إجابة السؤال ' + (i + 1) });
+      fields.push(() => box.value.trim() || null);
+      kids.push(h('p', null, box));
+    }
+    return h('div', { class: 'q' }, kids);
+  });
+  return { blocks: blocks, fileInput: fileInput, read: () => fields.map(f => f()) };
+}
+
+function homeworkPage(L, n) {
+  const form = L.quiz.length ? quizForm(L.quiz) : null;
+  const text = h('textarea', { placeholder: form ? 'ملاحظة أو سؤال لمعلّمك (اختياري)' : 'اكتب هنا ما عملته، أو أي سؤال عندك…', style: form ? 'min-height:70px' : null });
+  const link = h('input', { type: 'url', placeholder: 'https://… (اختياري)', dir: 'ltr' });
+  const file = form ? form.fileInput || { files: [] } : h('input', { type: 'file' });
+  const send = h('button', { class: 'gold' }, 'سلّم الواجب');
+  send.addEventListener('click', () => {
+    const answers = form ? form.read() : undefined;
+    const empty = form ? answers.indexOf(null) : -1;
+    if (empty >= 0) {
+      toast('بقي السؤال ' + (empty + 1) + ' بدون إجابة.', 'bad');
+      form.blocks[empty].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    send.disabled = true;
+    sendFile(file, 'submissions').then(f => call('submit', { n: n, text: text.value, link: form ? '' : link.value.trim(), file: f, answers: answers }))
+      .then(r => { toast(r.total ? 'وصل واجبك. نتيجتك: ' + r.score + ' من ' + r.total + ' 🌟' : 'وصل واجبك. أحسنت! 🌟', 'ok'); viewLesson(n, 'hw'); })
+      .catch(e => { send.disabled = false; oops(e); });
+  });
+  return [
+    h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'واجب هذا الدرس'),
+      h('div', { class: 'pre' }, L.homework || 'لا يوجد واجب لهذا الدرس.'),
+      L.star_when && h('p', null, h('b', { style: 'color:var(--gold)' }, '★ تحصل على النجمة عندما: '), L.star_when)),
+    form
+      ? h('div', { class: 'card', style: 'margin-top:12px' }, h('h3', { style: 'margin-top:0' }, 'الأسئلة'), form.blocks,
+          h('label', null, 'ملاحظتك'), text, h('p', null, send))
+      : h('div', { class: 'card', style: 'margin-top:12px' }, h('h3', { style: 'margin-top:0' }, 'سلّم واجبك'),
+          h('label', null, 'ملاحظتك'), text, h('label', null, 'ملف (صورة للشاشة، ملف كود، أي شيء)'), file, h('label', null, 'أو رابط'), link,
+          h('p', null, send)),
+    L.submissions.length > 0 && h('div', { class: 'card', style: 'margin-top:12px' }, h('h3', { style: 'margin-top:0' }, 'ما سلّمته'),
+      L.submissions.slice().reverse().map(s => submissionBox(s, () => viewLesson(n, 'hw'))))
+  ];
+}
+
+function submissionBox(s, refresh) {
+  const fb = h('textarea', { placeholder: 'ملاحظتك للطالب…', value: s.feedback || '' });
+  const star = h('input', { type: 'checkbox' });
+  return h('div', { class: 'sub item', style: 'display:block' },
+    h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', { class: 'muted small' }, when(s.at)),
+      h('span', { class: 'chip ' + (s.status === 'reviewed' ? 'ok' : 'gold') }, s.status === 'reviewed' ? 'تمت المراجعة' : 'بانتظار المراجعة')),
+    s.answers && h('div', null, h('p', null, h('span', { class: 'chip gold' }, 'النتيجة: ' + s.answers.score + ' من ' + s.answers.total)),
+      s.answers.items.map(it => h('div', { class: 'mark' },
+        h('b', { class: it.ok === true ? 'good' : it.ok === false ? 'wrong' : 'wait' }, it.ok === true ? '✓ ' : it.ok === false ? '✗ ' : '• '), h('span', { dir: 'auto' }, it.q),
+        h('div', { class: 'small' }, 'إجابتك: ', it.given, it.ok === false && ' · الصحيح: ' + it.correct, it.ok === null && ' · يراجعها المعلّم')))),
+    s.text && h('div', { class: 'pre' }, s.text),
+    s.file_name && h('div', null, '📎 ', s.has_file ? fileLink('submission', s.id, s.file_name) : s.file_name),
+    s.link && h('div', null, '🔗 ', h('a', { href: s.link, dir: 'ltr' }, s.link)),
+    !isAdmin() && s.feedback && h('div', { class: 'feedback' }, h('b', null, 'ملاحظة المعلّم: '), h('span', { class: 'pre' }, s.feedback)),
+    isAdmin() && h('div', null, h('label', null, 'ملاحظتك'), fb,
+      h('div', { class: 'row', style: 'margin-top:8px' }, h('label', { class: 'row', style: 'margin:0' }, star, 'امنحه نجمة الدرس'),
+        h('button', { class: 'gold', onclick: () => call('review', { id: s.id, feedback: fb.value, star: star.checked }).then(() => { toast('تم الحفظ', 'ok'); refresh(); }).catch(oops) }, 'احفظ المراجعة'))));
+}
+
+function adminPanel(L, n, currentTab) {
+  const open = h('input', { type: 'checkbox', checked: L.open }), star = h('input', { type: 'checkbox', checked: L.star });
+  const titleAr = h('input', { value: L.title_ar }), goal = h('textarea', { value: L.goal, style: 'min-height:70px' });
+  const notes = h('textarea', { value: L.notes, style: 'min-height:260px' }), hw = h('textarea', { value: L.homework });
+  const starWhen = h('input', { value: L.star_when });
+  const save = () => call('saveLesson', { n: n, patch: { open: open.checked, star: star.checked, title_ar: titleAr.value, goal: goal.value, notes: notes.value, homework: hw.value, star_when: starWhen.value } })
+    .then(() => { toast('تم الحفظ', 'ok'); viewLesson(n, currentTab()); }).catch(oops);
+  const mType = h('select', null, h('option', { value: 'lecture' }, 'محاضرة تفاعلية (رابط)'), h('option', { value: 'video' }, 'فيديو (رابط يوتيوب)'), h('option', { value: 'file' }, 'ملف من جهازي'), h('option', { value: 'link' }, 'رابط'));
+  const mTitle = h('input', { placeholder: 'العنوان الذي يراه الطالب' }), mUrl = h('input', { type: 'url', placeholder: 'https://…', dir: 'ltr' }), mFile = h('input', { type: 'file' });
+  const add = h('button', { class: 'gold' }, 'ارفع وأضف');
+  add.addEventListener('click', () => {
+    add.disabled = true;
+    (mType.value === 'file' ? sendFile(mFile, 'materials') : Promise.resolve(null))
+      .then(f => call('addMaterial', { n: n, type: mType.value, title: mTitle.value, url: mUrl.value.trim(), file: f }))
+      .then(() => { toast('أُضيفت المادة', 'ok'); viewLesson(n, mType.value === 'video' ? 'videos' : 'files'); })
+      .catch(e => { add.disabled = false; oops(e); });
+  });
+  return h('div', { class: 'card admin' }, h('h3', null, 'أدوات المشرف (لا يراها الطالب)'),
+    h('div', { class: 'row' }, h('label', { class: 'row', style: 'margin:0' }, open, 'الدرس مفتوح للطالب'), h('label', { class: 'row', style: 'margin:0' }, star, 'حصل على النجمة')),
+    h('label', null, 'عنوان الدرس'), titleAr, h('label', null, 'هدف الدرس'), goal,
+    h('label', null, 'الشرح (يقرؤه الطالب). # عنوان، - نقطة، > ملاحظة، `كود`، **مهم**'), notes,
+    h('label', null, 'الواجب'), hw, h('label', null, 'شرط النجمة'), starWhen,
+    h('p', null, h('button', { class: 'gold', onclick: save }, 'احفظ التغييرات')),
+    h('h3', null, 'ارفع محاضرة أو مادة لهذا الدرس'),
+    h('label', null, 'النوع'), mType, h('label', null, 'العنوان'), mTitle, h('label', null, 'الرابط (للفيديو أو الرابط)'), mUrl, h('label', null, 'الملف (حتى 500 ميغابايت)'), mFile,
+    h('p', null, add));
+}
+
+/* ===== admin: everything handed in ===== */
+function viewInbox() {
+  call('inbox').then(r => {
+    show(topBar(), h('div', { class: 'card' }, h('h1', null, 'التسليمات'),
+      r.items.length ? r.items.map(s => h('div', null, h('h4', null, h('a', { href: '#', target: '_self', onclick: e => { e.preventDefault(); viewLesson(s.lesson, 'hw'); } }, 'الدرس ' + s.lesson + ' · ' + s.title)), submissionBox(s, viewInbox)))
+        : h('p', { class: 'muted' }, 'لم يسلّم الطالب شيئًا بعد.')));
+  }).catch(oops);
+}
+
+/* ===== admin: what the student did ===== */
+function viewActivity() {
+  call('activity').then(r => {
+    const A = r.items, count = k => A.filter(a => a.action === k).length;
+    const lastLogin = A.find(a => a.action === 'login');
+    const lessons = new Set(A.filter(a => a.action === 'lesson_open').map(a => a.lesson)).size;
+    const filter = h('select', null, h('option', { value: '' }, 'كل الدروس'), S.lessons.map(l => h('option', { value: l.n }, l.n + ' · ' + l.title_ar)));
+    const tbody = h('tbody');
+    const fill = () => tbody.replaceChildren(...A.filter(a => !filter.value || String(a.lesson) === filter.value).map(a =>
+      h('tr', null, h('td', { class: 'small' }, when(a.at)), h('td', null, ACT[a.action] || a.action), h('td', null, a.lesson || ''), h('td', { class: 'small' }, a.detail))));
+    filter.addEventListener('change', fill); fill();
+    show(topBar(), h('div', { class: 'card' }, h('h1', null, 'نشاط الطالب'),
+      h('div', { class: 'stats' },
+        h('div', { class: 'card' }, h('b', null, lastLogin ? when(lastLogin.at) : 'لم يدخل'), 'آخر دخول'),
+        h('div', { class: 'card' }, h('b', null, lessons), 'دروس فتحها'),
+        h('div', { class: 'card' }, h('b', null, count('video_play')), 'مرات تشغيل الفيديو'),
+        h('div', { class: 'card' }, h('b', null, count('homework_sent')), 'واجبات سلّمها')),
+      h('p', { class: 'muted small' }, 'آخر 500 حدث، الأحدث أولًا. «شاهد من الفيديو» يسجّل الوقت الفعلي الذي شغّل فيه الفيديو داخل المنصة.'),
+      h('label', null, 'تصفية حسب الدرس'), filter,
+      h('div', { class: 'scroll', style: 'margin-top:10px' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'الوقت'), h('th', null, 'ماذا فعل'), h('th', null, 'الدرس'), h('th', null, 'التفاصيل'))), tbody))));
+  }).catch(oops);
+}
+
+/* ===== start ===== */
+/* /#lesson-N (the lecture's «✕ الدرس») opens that lesson once, after the login if one is needed */
+let want = +((location.hash.match(/^#lesson-(\d+)$/) || [])[1] || 0);
+if (want) history.replaceState(null, '', location.pathname);
+function enter() { const n = want; want = 0; n ? viewLesson(n) : viewHome(); }
+S.pin = store() || '';
+if (S.pin) call('login').then(r => { S.role = r.role; S.name = r.name; enter(); }).catch(() => { S.pin = ''; viewLogin(); });
+else viewLogin();
+</script>
+</body>
+</html>

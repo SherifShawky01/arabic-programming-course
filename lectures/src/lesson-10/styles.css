@@ -1,0 +1,130 @@
+/* ===== lesson 10: flowcharts and pseudocode. Every class here starts with l10- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* ---------- small shared bits ---------- */
+.l10-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l10-num{width:4.6em;text-align:center;font:700 1.3rem var(--f-mono)}
+.l10-flow[hidden],.l10-bank[hidden]{display:none}
+.q-text .l10-kb,.hint .l10-kb{font-size:.86em}
+/* a panel pinned to the bottom of the screen: the chart scrolls above it, the question never leaves */
+.l10-ctl{position:sticky;bottom:0;z-index:4;align-self:center;width:min(100%,640px);display:flex;flex-direction:column;gap:8px;align-items:center;padding:10px 12px;border-radius:var(--r-lg) var(--r-lg) 0 0;background:rgba(9,14,40,.96);border:1px solid var(--line);border-bottom:0}
+.l10-ctl .say{min-height:1.6em;font-size:.93rem;line-height:1.6}
+.l10-ctl .q-text{font-size:1rem;line-height:1.6}
+.l10-ctl .btn{min-height:44px}
+.l10-ctl .opt{min-height:44px;padding:.4em 1em;font-size:.93rem;line-height:1.5}
+.l10-ctl .opts{gap:8px}
+.l10-ask{width:100%;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.l10-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.l10-chips .chip{padding:.15em .8em;font-size:.85rem}
+
+/* ---------- pseudocode: always left-to-right, the meaning beside or under each line ---------- */
+.l10-code{align-self:center;width:min(100%,520px);direction:ltr;text-align:left;padding:8px 8px 8px 10px;border-radius:var(--r);background:var(--deep);border:1px solid var(--line);border-left:4px solid var(--violet)}
+.l10-ln{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;padding:1px 6px;border-radius:8px;scroll-margin:12px 0 290px;transition:background .3s,opacity .3s}
+.l10-ln code{font:400 .9rem/1.85 var(--f-mono);white-space:pre-wrap}
+.l10-ln small{margin-left:auto;color:var(--ink-3);font-size:.76rem;line-height:1.5;text-align:right}
+.l10-i1{padding-left:1.5em}.l10-i2{padding-left:2.5em}.l10-i3{padding-left:3.5em}.l10-i4{padding-left:4.5em}
+.l10-kw{color:var(--gold);font-weight:700}
+.l10-ln.run{background:rgba(255,198,92,.22)}
+.l10-ln.dim{opacity:.3}
+.l10-gap{display:inline-block;min-width:4.4em;text-align:center;border-bottom:2px dashed var(--ink-3);color:var(--ink-3)}
+.l10-gap.now{border-color:var(--gold);color:var(--gold);background:rgba(255,198,92,.18);border-radius:6px 6px 0 0}
+.l10-filled{color:var(--teal)}
+.l10-bank{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:ltr}
+.l10-bank.l10-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.l10-key{min-height:44px;padding:.3em .2em;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);font:700 .9rem var(--f-mono);color:var(--gold)}
+.l10-key:disabled{opacity:.35}
+.l10-keys{align-self:center;width:min(100%,520px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:ltr}
+.l10-keys div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 4px;border-radius:12px;background:var(--glass);border:1px solid var(--line);text-align:center}
+.l10-keys b{font:700 .9rem var(--f-mono);color:var(--gold)}
+.l10-keys small{font-size:.74rem;line-height:1.4;color:var(--ink-2)}
+
+/* ---------- variables and the screen ---------- */
+.l10-boxes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.l10-var{min-width:62px;display:flex;flex-direction:column;align-items:center;padding:2px 10px 3px;border-radius:10px;border:2px solid var(--teal);background:rgba(79,216,196,.12)}
+.l10-var small{font:700 .76rem var(--f-mono);color:var(--teal)}
+.l10-var b{font:700 1.2rem/1.3 var(--f-mono)}
+.l10-screen{min-width:96px;display:flex;flex-direction:column;align-items:center;padding:2px 12px 3px;border-radius:10px;background:#04140f;border:2px solid #1d8a78;direction:ltr}
+.l10-screen small{color:var(--teal);font-size:.7rem}
+.l10-screen b{min-height:1.3em;font:700 1.05rem/1.3 var(--f-mono);color:#7dffde}
+
+/* ---------- the flowchart: a rail for the arrow that goes back up, the main line, the side ---------- */
+.l10-flow{position:relative;align-self:center;width:min(100%,430px);display:grid;grid-template-columns:16px minmax(0,1.35fr) minmax(0,1fr);gap:3px 8px;justify-items:center;align-items:center}
+.l10-main{grid-column:2}
+.l10-side{grid-column:3;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.l10-node{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:5px 10px;text-align:center;font-weight:600;font-size:.9rem;line-height:1.4;transition:.3s;scroll-margin:12px 0 270px}
+.l10-node span{position:relative}
+.l10-nc{font:700 .76rem/1.45 var(--f-mono)}
+.l10-ph{border-radius:12px;border:2px dashed var(--line);color:var(--ink-3)}
+.l10-oval{width:70%;border-radius:99px;background:rgba(79,216,196,.16);border:2px solid var(--teal)}
+.l10-side .l10-oval{width:90%}
+.l10-box{border-radius:6px;background:rgba(134,189,255,.16);border:2px solid var(--sky)}
+/* the parallelogram: a leaning box behind upright text */
+.l10-para{width:calc(100% - 16px)}
+.l10-para::before{content:"";position:absolute;inset:0;transform:skewX(-16deg);border-radius:4px;background:rgba(185,162,255,.18);border:2px solid var(--violet);transition:.3s}
+/* the diamond: a gold shape with a slightly smaller dark one inside it */
+.l10-dia{min-height:112px;padding:0;background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);font-size:.82rem}
+.l10-dia::before{content:"";position:absolute;inset:3px;background:#1b1f4d;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transition:.3s}
+.l10-dia span{max-width:60%}
+.l10-bigdia{min-height:150px}
+.l10-node.run{border-color:var(--gold);background:rgba(255,198,92,.34);box-shadow:0 0 22px -2px var(--gold);transform:scale(1.04)}
+.l10-para.run{background:none;box-shadow:none}
+.l10-para.run::before{border-color:var(--gold);background:rgba(255,198,92,.34);box-shadow:0 0 22px -2px var(--gold)}
+.l10-dia.run{background:#fff3c4;box-shadow:none;transform:scale(1.06)}
+.l10-dia.run::before{background:#7a5a17}
+.l10-arr{min-height:18px;color:var(--ink-3);font-size:.9rem;font-weight:700;line-height:18px;transition:.3s}
+.l10-arr.run{color:var(--gold);transform:scale(1.7);text-shadow:0 0 10px var(--gold)}
+.l10-ret{position:relative;align-self:stretch;width:2px}
+.l10-lab{flex:none;padding:0 .6em;color:var(--ink-2);font:700 .8rem var(--f-display)}
+/* the arrow that goes back up: it leaves under the last step, runs up the rail, and joins the line above its target */
+.l10-rail{--c:var(--gold);position:relative;grid-column:1/3;align-self:stretch;justify-self:stretch;margin-block:9px;margin-inline-end:calc((100% - 24px)/2);border:2px solid var(--c);border-inline-end:0;border-start-start-radius:10px;border-end-start-radius:10px;pointer-events:none;filter:drop-shadow(0 0 4px var(--c))}
+.l10-rail::before{content:"";position:absolute;top:-7px;inset-inline-end:-3px;border:6px solid transparent;border-inline-start-color:var(--c)}
+.l10-rail::after{content:"";position:absolute;bottom:0;inset-inline-end:-1px;width:2px;height:11px;background:var(--c)}
+.l10-rail.bad{--c:var(--rose)}
+.l10-rail.ok{--c:var(--teal)}
+.l10-pipe{grid-column:3;align-self:stretch;width:0;margin-block:-3px;border-inline-start:2px solid var(--ink-3);opacity:.7}
+.l10-drop{align-self:stretch}
+.l10-sp{flex:1}
+.l10-stem{flex:1;width:0;min-height:4px;border-inline-start:2px solid var(--ink-3);opacity:.7}
+/* a line down the far edge that collects the flow lines of several side pieces: each piece marked `out` runs sideways into it, and it turns in at the piece marked `inn` */
+.l10-wide{grid-template-columns:16px minmax(0,1.35fr) minmax(0,1fr) 10px}
+.l10-far{grid-column:4;justify-self:end;align-self:stretch;width:0;margin-block:-3px;border-inline-start:2px solid var(--ink-3)}
+.l10-out,.l10-inn{position:relative;align-self:stretch;justify-content:center}
+.l10-out{padding-bottom:21px}
+.l10-out .l10-lab{height:18px;line-height:18px}
+.l10-out::after,.l10-inn::after{content:"";position:absolute;inset-inline:calc(100% - 9px) -18px;border:0 solid var(--ink-3);border-inline-end-width:2px;pointer-events:none}
+.l10-out::after{top:50%;bottom:-3px;border-top-width:2px;border-start-end-radius:8px}
+.l10-inn::after{inset-inline-start:calc(50% + 12px);top:-3px;bottom:50%;border-bottom-width:2px;border-end-end-radius:8px}
+/* nodes he can tap to say where an arrow goes */
+.l10-pick{cursor:pointer;outline:2px dashed rgba(255,255,255,.55);outline-offset:3px;border-radius:10px}
+.l10-dia.l10-pick{outline:0;background:#fff}
+
+/* ---------- shapes and names to choose from ---------- */
+.l10-mini{flex:none;display:block;width:44px;height:24px;border:2px solid var(--ink-2)}
+.l10-m-oval{border-radius:99px;border-color:var(--teal)}
+.l10-m-box{border-radius:4px;border-color:var(--sky)}
+.l10-m-dia{width:24px;height:24px;margin-inline:10px;border-color:var(--gold);transform:rotate(45deg) scale(.82)}
+.l10-m-para{border-color:var(--violet);border-radius:3px;transform:skewX(-18deg)}
+.l10-m-arr{position:relative;height:0;margin-block:11px;border:0;border-top:3px solid var(--ink)}
+.l10-m-arr::after{content:"";position:absolute;right:-2px;top:-7.5px;border:6px solid transparent;border-left-color:var(--ink)}
+.l10-shapes{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.l10-shape{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;text-align:start;border-radius:14px;background:var(--glass-2);border:1px solid var(--line)}
+.l10-shape span{display:flex;flex-direction:column;min-width:0}
+.l10-shape b{font:700 .9rem/1.4 var(--f-display)}
+.l10-shape small{color:var(--ink-3);font-size:.74rem;line-height:1.3}
+.l10-names{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.l10-name{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:3px 6px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);text-align:center}
+.l10-name:nth-child(4){grid-column:1/-1;grid-row:3}
+.l10-name b{font:700 .84rem/1.4 var(--f-mono);color:var(--gold)}
+.l10-name small{color:var(--ink-2);font-size:.76rem;line-height:1.4}
+.tiles.l10-syms{align-self:center;width:min(100%,640px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.l10-syms .tile-f,.l10-syms .tile-b{min-height:150px;text-align:center}
+.l10-syms .tile-f .l10-mini{width:66px;height:36px;margin-block:8px;font-size:1rem}
+.l10-syms .tile-f .l10-m-dia{width:36px;height:36px}
+.l10-syms .tile-f .l10-m-arr{height:0;margin-block:26px}
+.l10-syms .tile-f b{font:700 1.05rem var(--f-display)}
+.l10-syms .tile-b b{font:700 .98rem var(--f-display);color:var(--gold)}
+.l10-syms .tile-b em{font:700 .78rem var(--f-mono);color:var(--sky)}
+.l10-syms .tile-b span{font-size:.8rem;line-height:1.5}
+.l10-syms .tile:last-child{grid-column:1/-1}
+
+/* ---------- <= , >= and <> must stay two plain characters, as he will type them (this rule is last on purpose: a `font` shorthand above would switch the joining back on) ---------- */
+.l10-kb,.l10-code code,.l10-ln code b,.l10-nc,.l10-key,.l10-screen b,.l10-var b,.l10-var small{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}

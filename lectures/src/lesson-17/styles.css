@@ -1,0 +1,140 @@
+/* ===== lesson 17: sound, video and pages for everyone. Every class here starts with l17- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* things this lesson hides and shows again (q-card, film-quiz, btn and the l17 boxes all set a display) */
+#stage [hidden]{display:none!important}
+
+/* ---------- small shared bits ---------- */
+.l17-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l17-step{max-width:60ch;margin-inline:auto;font-size:1rem;line-height:1.8;text-wrap:balance}
+.l17-ask{min-height:3.2em;text-align:center}
+.l17-focus{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px rgba(255,198,92,.25)}
+/* the fake site folder above an editor */
+.l17-files{direction:ltr;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:100%}
+.l17-dir{font:700 .88rem var(--f-mono);color:var(--gold)}
+.l17-file{padding:.2em .7em;border-radius:99px;background:var(--glass);border:1px solid var(--line);font:400 .8rem var(--f-mono);color:var(--ink-2)}
+/* the Tab station shows its own drawn laptop, so the editor's own preview is hidden there */
+.l17-nopv .ck-view{display:none}
+.l17-nopv .ck{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- 2 · the screen reader hook: a small site, read line by line ---------- */
+.l17-site{align-self:center;width:min(100%,380px);border-radius:14px;overflow:hidden;background:#fff;color:#202124;border:2px solid #3a3d55;font-family:Arial,var(--f-body)}
+.l17-site-url{direction:ltr;padding:6px 12px;background:#e8eaed;color:#3c4043;font:400 .78rem var(--f-mono)}
+.l17-site-body{display:flex;flex-direction:column;gap:10px;padding:12px}
+.l17-site-h{font:700 1.25rem var(--f-display);color:#1e4fa0;border-radius:6px}
+.l17-site-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.l17-sp{display:block;width:100%;height:auto;border-radius:8px}
+.l17-site-links{display:flex;flex-wrap:wrap;gap:8px 16px}
+.l17-sa{color:#1a0dab;text-decoration:underline;font-weight:600;border-radius:4px}
+.l17-site>*,.l17-sp,.l17-sa,.l17-site-h{transition:opacity .25s}
+.l17-dim .l17-sp:not(.l17-focus),.l17-dim .l17-sa:not(.l17-focus),.l17-dim .l17-site-h:not(.l17-focus){opacity:.3}
+.l17-sr,.l17-srline{align-self:center;width:min(100%,380px);min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:8px 14px;border-radius:12px;background:#000;color:#fff;border:1px solid #444;font-weight:600;text-align:center;line-height:1.6}
+.l17-sr i,.l17-srline i{font-style:normal}
+.l17-cmp{align-self:center;width:min(100%,460px);display:flex;flex-direction:column;gap:6px}
+.l17-cmpk{font-weight:700;color:var(--ink-2);font-size:.9rem}
+
+/* ---------- 3 · the drawn player ---------- */
+.l17-player{direction:ltr;align-self:center;width:min(100%,380px);border-radius:12px;overflow:hidden;background:#000;border:1px solid #333;box-shadow:0 14px 36px -18px #000}
+.l17-pscr{position:relative;aspect-ratio:16/9;overflow:hidden;background:#141821}
+.l17-pscr img{display:block;width:100%;height:100%;object-fit:cover}
+.l17-pball{position:absolute;bottom:8%;left:6%;font-size:1.4rem;line-height:1;display:none}
+.l17-playing .l17-pball{display:block}
+.l17-pbig{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.8);color:#fff;font-size:1.6rem}
+.l17-pbar{display:flex;align-items:center;gap:2px;padding:0 4px;background:#202124}
+.l17-pb{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;background:none;border:0;color:#fff;font-size:1.15rem;line-height:1}
+.l17-pb:active,.l17-ptrack:active{background:rgba(255,255,255,.12)}
+.l17-ptm{flex:none;color:#e8eaed;font:400 .72rem var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.l17-ptrack{flex:1;min-width:40px;height:44px;display:flex;align-items:center;padding:0 6px;border-radius:8px;background:none;border:0}
+.l17-ptrack>span{flex:1;height:6px;border-radius:3px;background:#5f6368;overflow:hidden}
+.l17-ptrack i{display:block;width:0;height:100%;background:#fff}
+.l17-pfull{position:fixed;inset:0;z-index:60;width:auto;display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.l17-legend{direction:ltr;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.l17-lg{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:.2em .8em;border-radius:99px;background:var(--glass);border:1px dashed var(--line);font-size:.85rem;color:var(--ink-3)}
+.l17-lg b{color:var(--ink);font-size:1rem}
+.l17-lg.l17-on{border-style:solid;border-color:var(--teal);background:rgba(79,216,196,.14);color:var(--teal)}
+
+/* ---------- 6 · the drawn maps app ---------- */
+.l17-maps{align-self:center;width:min(100%,380px);display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;color:#202124;border:2px solid #3a3d55;font-family:Arial,var(--f-body)}
+.l17-mtop{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #e0e0e0}
+.l17-mtop b{flex:none;font-size:.95rem}
+.l17-msearch{flex:1;min-width:0;padding:6px 12px;border-radius:99px;background:#f1f3f4;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l17-mmap{position:relative}
+.l17-mmap img{display:block;width:100%;height:auto}
+.l17-mpin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-weight:700;font-size:.78rem}
+.l17-mpin b{font-size:1.7rem;line-height:1}
+.l17-mpin span{padding:2px 8px;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.l17-macts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
+.l17-mbtn{min-height:44px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid #dadce0;color:#1a73e8;font-weight:700;font-size:.9rem}
+.l17-mbtn:active{background:#e8f0fe}
+.l17-mpanel{display:flex;flex-direction:column;gap:8px;padding:10px;border-top:1px solid #e0e0e0;background:#fafafa}
+.l17-mtabs{display:flex;gap:4px}
+.l17-mtab{flex:1;min-height:44px;padding:0 6px;background:none;border:0;border-bottom:3px solid transparent;color:#5f6368;font-weight:700;font-size:.85rem;line-height:1.3}
+.l17-mtab.l17-on{color:#1a73e8;border-bottom-color:#1a73e8}
+.l17-mbody{display:flex;flex-direction:column;align-items:center;gap:8px}
+.l17-mbody:empty{display:none}
+.l17-mcode{direction:ltr;unicode-bidi:isolate;align-self:stretch;padding:8px 10px;border-radius:8px;background:#f1f3f4;border:1px solid #dadce0;color:#202124;font:400 .78rem/1.5 var(--f-mono);text-align:left;overflow-wrap:anywhere;font-variant-ligatures:none}
+.l17-edwrap{display:flex;flex-direction:column;gap:10px}
+
+/* ---------- 7 · three bins: <audio>, <video>, <iframe> ---------- */
+.bins.l17-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bins.l17-three .bin{min-height:120px;padding:10px 4px}
+.bins.l17-three .bin b{direction:ltr;unicode-bidi:isolate;font:700 .98rem var(--f-mono);font-variant-ligatures:none}
+.bins.l17-three .bin small{font-size:.74rem;line-height:1.4}
+.b-l17a{--c:var(--sky)} .b-l17v{--c:var(--rose)} .b-l17i{--c:var(--teal)}
+
+/* ---------- 10 · the Tab test: a drawn laptop with the contact form ---------- */
+.l17-lap{align-self:center;width:min(100%,400px);border-radius:12px;overflow:hidden;background:#fff;color:#202124;border:2px solid #3a3d55;box-shadow:0 14px 36px -18px #000;font-family:Arial,var(--f-body)}
+.l17-lap-top{direction:ltr;display:flex;align-items:center;gap:8px;padding:6px 8px;background:#dee1e6}
+.l17-lap-url{flex:1;min-width:0;padding:4px 12px;border-radius:99px;background:#fff;color:#3c4043;font:400 .76rem var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l17-nomouse{flex:none;font-size:.9rem}
+.l17-lap-page{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px 14px}
+.l17-flab{font-size:.88rem;font-weight:700;color:#3c4043;margin-top:4px}
+.l17-fbox{min-height:34px;padding:6px 10px;border-radius:6px;background:#fff;border:1px solid #8a8fa8;font-size:.9rem;overflow-wrap:anywhere}
+.l17-farea{min-height:56px}
+.l17-fbtn{align-self:flex-start;margin-top:8px;padding:8px 22px;border-radius:8px;background:#1a73e8;color:#fff;font-weight:700}
+.l17-sent{padding:24px 10px;text-align:center;font-size:1.15rem;font-weight:700;color:#188038}
+.l17-keys{direction:ltr;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.l17-k{min-width:96px;min-height:50px;padding:0 14px;border-radius:12px;background:#1b2150;border:1px solid var(--line);border-bottom-width:4px;color:var(--gold);font:700 1rem var(--f-body);touch-action:manipulation}
+.l17-k:active{transform:translateY(2px);border-bottom-width:2px;background:#262d66}
+
+/* ---------- 11 · the page checker ---------- */
+.l17-chk{align-self:center;width:min(100%,460px);display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:var(--r);background:var(--deep);border:1px solid var(--line)}
+.l17-chk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.l17-count{font-weight:700}
+.l17-crows{display:flex;flex-direction:column;gap:4px}
+.l17-crow{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;border:1px solid transparent;font-size:.86rem;color:var(--ink-3)}
+.l17-crow i{font-style:normal}
+.l17-crow.l17-cur{border-color:var(--gold);color:var(--ink);background:rgba(255,198,92,.1)}
+.l17-crow.l17-fixed{color:var(--teal)}
+.l17-fix .ck-show{align-self:stretch}
+.l17-thumb{display:block;width:160px;max-width:100%;height:auto;border-radius:8px}
+.l17-swatch{align-self:stretch;padding:12px 14px;border-radius:10px;background:#fff;font:600 1.05rem var(--f-body);text-align:center}
+
+/* ---------- 12 · ⭐ the search result and the heading outline ---------- */
+.l17-serp{align-self:center;width:min(100%,400px);display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;border-radius:14px;background:#fff;color:#202124;border:2px solid #3a3d55;font-family:Arial,var(--f-body)}
+.l17-serp-q{padding:6px 14px;border-radius:99px;border:1px solid #dfe1e5;font-size:.85rem;color:#3c4043}
+.l17-serp-r{display:flex;flex-direction:column;gap:2px}
+.l17-serp-r small{direction:ltr;align-self:flex-start;color:#4d5156;font-size:.75rem}
+.l17-serp-r b{color:#1a0dab;font-size:1.08rem;font-weight:400}
+.l17-serp-r p{margin:0;color:#4d5156;font-size:.85rem;line-height:1.6}
+.l17-serp-r p.l17-auto{color:#80868b}
+.l17-serp-r em{font-style:normal;font-size:.78rem;color:#b06000}
+.l17-outline{align-self:center;width:min(100%,400px);display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-radius:var(--r);background:var(--deep);border:1px solid var(--line)}
+.l17-ol-k{font-weight:700;font-size:.9rem;color:var(--ink-2)}
+.l17-ol{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);font-size:.88rem}
+.l17-ol b{flex:none;font:700 .82rem var(--f-mono);color:var(--sky)}
+.l17-ol span{min-width:0;overflow-wrap:anywhere}
+.l17-ol i{font-style:normal}
+.l17-ol.l17-bad{border-color:var(--rose);background:rgba(255,125,146,.12)}
+.l17-ol.l17-bad b{color:var(--rose)}
+
+/* the Arabic paste keys («📋 لصق الخريطة»): a real Arabic font after the code font, as code-kit does for the code box */
+#stage .ck-key.ck-snip{font-family:"JetBrains Mono","IBM Plex Sans Arabic",Consolas,monospace}
+
+/* code shows every character as typed (no font ligatures): after the font shorthands above, which reset it */
+.l17-dir,.l17-file,.l17-site-url,.l17-ptm,.l17-lap-url,.l17-ol b{font-variant-ligatures:none}
+
+@media (max-width:560px){
+  .l17-k{min-width:0;flex:1 1 90px}
+  .l17-mtab{font-size:.78rem}
+  .bins.l17-three .bin b{font-size:.86rem}
+}

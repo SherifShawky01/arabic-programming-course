@@ -1,0 +1,112 @@
+/* ===== lesson 9: the four thinking tools. Every class here starts with l9- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* ---------- small shared bits ---------- */
+.l9-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l9-num{width:4.6em;text-align:center;font:700 1.3rem var(--f-mono)}
+.sort-card.l9-card{max-width:100%;min-height:4.2em;padding:10px 16px;gap:12px;font-size:1.05rem;line-height:1.6}
+.sort-card.l9-card i{font-size:1.9rem}
+.sort-card.l9-card small,#scene-which .sort-card small{display:block}
+.l9-board{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:0}
+.l9-board:empty{display:none}
+
+/* ---------- the input, process, output table ---------- */
+.l9-ipowrap{align-self:center;width:min(100%,640px);display:flex;flex-direction:column;gap:12px}
+.l9-ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.l9-col{--c:var(--gold);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:150px;padding:10px 4px;border-radius:var(--r);border:1.5px dashed var(--line);border-top:3px solid var(--c);background:var(--glass);transition:.2s}
+.l9-col-in{--c:var(--sky)} .l9-col-proc{--c:var(--gold)} .l9-col-out{--c:var(--teal)}
+.l9-col i{font-style:normal;font-size:1.5rem;line-height:1.2}
+.l9-col b{font:700 1.05rem var(--f-display)}
+.l9-col em{font:400 .76rem var(--f-mono);color:var(--c)}
+.l9-ipo-list{width:100%;display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.l9-ipo-list span{padding:4px 5px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid var(--c);font-size:.76rem;font-weight:600;line-height:1.45;overflow-wrap:anywhere;animation:pop .4s}
+
+/* ---------- 2 · the metro map and the photo from space ---------- */
+.l9-pics{align-self:center;width:min(100%,560px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.l9-pics.l9-solo{grid-template-columns:minmax(0,1fr)}
+.l9-pic{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px;border-radius:var(--r);background:var(--glass);border:1.5px solid var(--line);font-weight:700;font-size:.9rem;transition:.2s}
+.l9-pic.on{border-color:var(--teal);background:rgba(79,216,196,.12)}
+.l9-pic-svg{display:block;width:100%;direction:ltr}
+.l9-pic-svg svg{display:block;width:100%;height:auto;border-radius:10px}
+.l9-marks{opacity:0;transition:opacity .4s}
+.l9-pic.on .l9-marks{opacity:1}
+
+/* ---------- 4 · the decomposition tree ---------- */
+.l9-tree{align-self:center;width:min(100%,600px);display:flex;flex-direction:column;align-items:center}
+.l9-root{min-height:50px;padding:.45em 1.2em;border-radius:14px;border:2px solid var(--gold);background:rgba(255,198,92,.16);font:700 1.05rem var(--f-display)}
+.l9-root.l9-pulse{animation:pulse 1.7s infinite}
+.l9-branches{position:relative;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;animation:rise .5s both}
+/* the trunk under the big job, and the bar that joins the four branches */
+.l9-branches::before{content:"";position:absolute;top:-14px;left:50%;width:2px;height:14px;margin-left:-1px;background:var(--ink-3)}
+.l9-branches::after{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:var(--ink-3)}
+.l9-bcol{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding-top:12px}
+.l9-bcol::before{content:"";position:absolute;top:0;left:50%;width:2px;height:12px;margin-left:-1px;background:var(--ink-3)}
+.l9-br{width:100%;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;border-radius:12px;border:2px solid var(--sky);background:rgba(134,189,255,.16);transition:.2s}
+.l9-br i{font-style:normal;font-size:1.25rem;line-height:1.2}
+.l9-br b{font:700 .9rem var(--f-display)}
+.l9-leaves{width:100%;display:flex;flex-direction:column;align-items:center}
+.l9-leaf{position:relative;width:100%;margin-top:10px;padding:5px 3px;border-radius:10px;border:1.5px solid var(--teal);background:rgba(79,216,196,.14);font-size:.74rem;font-weight:600;line-height:1.45;text-align:center;overflow-wrap:anywhere;animation:pop .4s}
+.l9-leaf::before{content:"";position:absolute;top:-11.5px;left:50%;width:2px;height:10px;margin-left:-1px;background:var(--ink-3)}
+.l9-tree.done .l9-root{box-shadow:0 0 26px -6px var(--gold)}
+
+/* ---------- 5 · sequences ---------- */
+.l9-seq{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;min-height:58px}
+.l9-it{min-width:38px;padding:.15em .35em;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);font:700 1.3rem/1.5 var(--f-mono);text-align:center}
+.l9-it.ask{border:2px dashed var(--gold);color:var(--gold)}
+.l9-it.new{border-color:var(--teal);background:rgba(79,216,196,.2);color:var(--teal);animation:pop .5s}
+
+/* ---------- 6 · a map for a stranger ---------- */
+.l9-mapbox{align-self:center;width:min(100%,420px);direction:ltr;border-radius:14px;border:2px solid var(--line);overflow:hidden;transition:.4s}
+.l9-mapbox.done{border-color:var(--teal);box-shadow:0 0 26px -6px var(--teal)}
+.l9-mapbox svg{display:block;width:100%;height:auto}
+.l9-mapbox [data-m]{opacity:0;transition:opacity .5s}
+.l9-mapbox [data-m].on{opacity:1}
+.l9-two{align-self:center;width:min(100%,520px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.l9-act{--c:var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:8px 6px;border-radius:var(--r);border:1.5px solid var(--c);background:var(--glass);font-size:.95rem;line-height:1.4;transition:.2s}
+.l9-act.l9-drop{--c:var(--rose)}
+.l9-act i{font-style:normal;font-size:1.6rem;line-height:1.2}
+.l9-left{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.l9-left .chip{font-size:.8rem;padding:.2em .7em}
+
+/* ---------- 8 · three routes ---------- */
+.l9-route{align-self:center;width:min(100%,360px);direction:ltr}
+.l9-route svg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+
+/* ---------- 9 · 32 names ---------- */
+.l9-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.l9-name{min-width:8.5em;padding:.2em .9em;border-radius:14px;border:1px solid rgba(255,198,92,.55);background:linear-gradient(160deg,rgba(255,198,92,.22),rgba(255,255,255,.05));font:700 1.3rem/1.6 var(--f-display);text-align:center}
+.l9-name.in{animation:pop .3s}
+.l9-looks b{color:var(--gold);font:700 1.15rem var(--f-mono)}
+.l9-grid{align-self:center;width:min(100%,420px);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.l9-cell{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--glass-2);border:1px solid var(--line);font:700 .82rem var(--f-mono);color:var(--ink-2);transition:.25s}
+.l9-cell.seen{background:rgba(134,189,255,.22);border-color:var(--sky);color:var(--ink)}
+.l9-cell.mid{background:rgba(255,198,92,.3);border-color:var(--gold);color:var(--gold)}
+.l9-cell.out{opacity:.22;border-style:dashed;text-decoration:line-through}
+.l9-cell.found{background:rgba(79,216,196,.3);border-color:var(--teal);color:var(--teal);box-shadow:0 0 14px -2px var(--teal)}
+.l9-chain{direction:ltr;unicode-bidi:isolate;padding:.3em .9em;border-radius:12px;background:var(--deep);border:1px solid var(--line);font:700 1.05rem var(--f-mono);color:var(--gold);text-align:center}
+
+/* ---------- 10 · any hot drink ---------- */
+.l9-algobox{align-self:center;width:min(100%,560px);padding:14px}
+.l9-algo .step{min-height:48px;line-height:1.6}
+.l9-blank{padding:0 .35em;border-radius:8px;border:1.5px dashed var(--gold);color:var(--gold);white-space:nowrap}
+.l9-blank.fill{border-style:solid;border-color:var(--teal);color:var(--teal);white-space:normal}
+.opt.l9-drink{min-height:46px}
+
+/* ---------- 11 · two facts and a conclusion ---------- */
+.l9-facts{display:flex;flex-direction:column;gap:6px;text-align:start;font-size:1.02rem;line-height:1.7}
+.l9-facts span{padding:.3em .8em;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);font-weight:600}
+.l9-facts b{text-align:center;color:var(--gold)}
+
+/* ---------- 12 · which tool ---------- */
+.bins.l9-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.b-l9a{--c:var(--sky)} .b-l9b{--c:var(--gold)} .b-l9c{--c:var(--violet)} .b-l9g{--c:var(--teal)}
+.l9-four .bin{min-height:112px;padding:10px 4px}
+.l9-four .bin b{font-size:1rem;text-align:center;line-height:1.4}
+.l9-four .bin small{text-align:center}
+#scene-which .sort-card{max-width:100%;min-height:5.4em;padding:10px 14px;gap:12px;font-size:1rem;line-height:1.6}
+#scene-which .sort-card i{font-size:1.9rem}
+
+/* ---------- 13 · alone ---------- */
+#scene-alone .tab{padding:.3em .8em;font-size:.86rem}
+.steps.l9-order,.steps.l9-pool{align-self:center;width:min(100%,520px)}
+.l9-order:empty{min-height:0;display:none}
+.l9-pool .step{min-height:48px;line-height:1.6}

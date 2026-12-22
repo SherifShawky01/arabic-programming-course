@@ -1,0 +1,156 @@
+/* ===== lesson 18: semantic tags, the checker, and the boss. Every class here starts with l18- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* things this lesson hides and shows again (q-card, btn, row and the l18 boxes all set a display) */
+#stage [hidden]{display:none!important}
+
+/* ---------- small shared bits ---------- */
+.l18-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l18-step{max-width:60ch;margin:0 auto;font-size:1rem;line-height:1.8;text-align:center;text-wrap:balance}
+.l18-num{width:4.6em;min-height:48px;text-align:center;font:700 1.3rem var(--f-mono)}
+.l18-files{direction:ltr;align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:100%}
+.l18-dir{font:700 .88rem var(--f-mono);color:var(--gold)}
+.l18-file{padding:.2em .7em;border-radius:99px;background:var(--glass);border:1px solid var(--line);font:400 .8rem var(--f-mono);color:var(--ink-2)}
+.chip.l18-pick{font-weight:700}
+/* the samenav editors share the one phone above them, so their own preview goes */
+.l18-nopv .ck-view{display:none}
+.l18-nopv .ck{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- the checker (drawn like validator.w3.org) ---------- */
+.l18-direct{align-self:center;width:min(100%,520px)}
+.l18-val{align-self:center;width:min(100%,520px);display:flex;flex-direction:column;gap:8px;padding:0 0 12px;border-radius:14px;overflow:hidden;background:#fff;color:#202124;border:2px solid #3a3d55;font-family:Arial,var(--f-body)}
+.l18-val-url{direction:ltr;padding:6px 12px;background:#e8eaed;color:#3c4043;font:400 .78rem var(--f-mono)}
+.l18-val-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:0 12px}
+.l18-val-head b{font-size:1.1rem;color:#005a9c}
+.chip.l18-count{background:#fde7ea;border-color:#e9a3ae;color:#b3261e;font-weight:700}
+.chip.l18-count.l18-zero{background:#e6f4ea;border-color:#8bc79b;color:#137333}
+.l18-val-note{margin:0 12px;padding:6px 10px;border-radius:8px;background:#fff8e1;color:#5f4b00;font-size:.8rem;line-height:1.6}
+.l18-errs{display:flex;flex-direction:column;gap:8px;margin:0;padding:0 12px;list-style:none}
+.l18-err{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:8px;background:#fdecee;color:#202124;border-inline-start:4px solid #d93025}
+.l18-err-en{direction:ltr;text-align:left;unicode-bidi:isolate;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.l18-err-en b{flex:none;padding:0 6px;border-radius:4px;background:#d93025;color:#fff;font-size:.78rem}
+.l18-err-en .kb,.l18-err-tip .kb{background:#fff;color:#a50e0e;border-color:#f1b6bd}
+.l18-err-line{direction:ltr;text-align:left;color:#5f6368;font:400 .74rem var(--f-mono)}
+.l18-err-tip{color:#3c4043;font-size:.85rem;line-height:1.7}
+.l18-allok{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:8px;background:#e6f4ea;border-inline-start:4px solid #188038;color:#137333;font-weight:700;font-size:.9rem}
+.l18-allok .ltr{text-align:left}
+.l18-allok small{font-weight:400;color:#3c4043}
+.l18-wait{padding:10px;border-radius:8px;background:#f1f3f4;color:#5f6368;font-size:.88rem;text-align:center}
+/* a single message inside a question card */
+.l18-errq{align-self:stretch;margin-bottom:10px;text-align:left}
+.l18-qline{display:block}
+
+/* ---------- 3 · the X-ray of the page ---------- */
+.l18-wire{align-self:center;width:min(100%,400px);display:flex;flex-direction:column;gap:8px;padding:0 10px 10px;border-radius:14px;background:#fff;color:#202124;border:2px solid #3a3d55;font-family:Arial,var(--f-body)}
+.l18-wire-url{direction:ltr;margin:0 -10px;padding:6px 12px;background:#e8eaed;color:#3c4043;font:400 .78rem var(--f-mono)}
+.l18-z{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;border:2px dashed #c4c7d0;background:#f8f9fb;transition:.25s}
+.l18-z>b{font-size:.95rem}
+.l18-z>small{color:#5f6368;font-size:.8rem}
+.l18-zlinks{color:#1a0dab;text-decoration:underline;font-weight:600;font-size:.9rem}
+.l18-ztag{align-self:flex-start;display:none;padding:1px 8px;border-radius:6px;color:#fff;font-size:.75rem;font-weight:700}
+.l18-ztag code{direction:ltr;unicode-bidi:isolate;font:700 .8rem var(--f-mono);font-variant-ligatures:none}
+.l18-z.l18-on>.l18-ztag{display:inline-block}
+.l18-z.l18-cur{border-style:solid;border-color:var(--gold);background:#fff6dc;box-shadow:0 0 0 4px rgba(255,198,92,.35)}
+.l18-z-header.l18-on{border-color:#1e6fd0}.l18-z-header>.l18-ztag{background:#1e6fd0}
+.l18-z-nav.l18-on{border-color:#8e24aa}.l18-z-nav>.l18-ztag{background:#8e24aa}
+.l18-z-main.l18-on{border-color:#2e7d32}.l18-z-main>.l18-ztag{background:#2e7d32}
+.l18-z-section.l18-on{border-color:#c25e00}.l18-z-section>.l18-ztag{background:#c25e00}
+.l18-z-article.l18-on{border-color:#c2185b}.l18-z-article>.l18-ztag{background:#c2185b}
+.l18-z-footer.l18-on{border-color:#546e7a}.l18-z-footer>.l18-ztag{background:#546e7a}
+
+/* ---------- 4 · section or article: two bins ---------- */
+.bins.l18-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bins.l18-two .bin small{line-height:1.5}
+.b-l18s{--c:var(--sky)} .b-l18a{--c:var(--rose)}
+
+/* ---------- 5 · why names: two codes and three readers ---------- */
+.l18-pair{align-self:center;width:min(100%,640px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.l18-col{min-width:0;display:flex;flex-direction:column;gap:6px}
+.l18-colk{font-weight:700;font-size:.9rem;color:var(--ink-2)}
+.l18-col .ck-show{font-size:.8rem;line-height:1.6;padding:10px}
+.l18-whos{align-self:center;width:min(100%,520px);display:flex;flex-direction:column;gap:8px}
+.l18-whobox{display:flex;flex-direction:column;gap:6px}
+.l18-who{min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:var(--glass-2);border:1px solid var(--line);color:var(--ink);font-weight:700;text-align:start}
+.l18-who i{font-style:normal;font-size:1.5rem}
+.l18-who.l18-on{border-color:var(--teal);background:rgba(79,216,196,.14)}
+.l18-whosay{margin:0;padding:8px 12px;border-radius:12px;background:var(--deep);border:1px solid var(--line);font-size:.92rem;line-height:1.8}
+
+/* ---------- 6 · wrap: the plan of the empty lines ---------- */
+.l18-plan{align-self:center;width:min(100%,520px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:8px 10px;border-radius:14px;background:var(--deep);border:1px solid var(--line)}
+.l18-plan>b{flex-basis:100%;text-align:center;font-size:.9rem;color:var(--ink-2)}
+.l18-planrow{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.l18-planrow i{font-style:normal;font-weight:700;color:var(--gold)}
+
+/* ---------- 7 · the phone browser of his site ---------- */
+.l18-phone{position:relative;align-self:center;width:min(100%,375px);padding:6px 8px 8px;border-radius:22px;background:#0a0b14;border:2px solid #3a3d55;box-shadow:0 18px 44px -18px #000}
+.l18-top{direction:ltr;display:flex;align-items:center;gap:4px;padding:0 0 6px}
+.l18-back{flex:none;width:44px;height:40px;border-radius:10px;background:none;border:0;color:#fff;font:700 1.4rem/1 var(--f-body)}
+.l18-back:active{background:rgba(255,255,255,.12)}
+.l18-back.l18-dim{opacity:.3}
+.l18-url{flex:1;min-width:0;padding:5px 12px;border-radius:99px;background:#20243d;color:#cfd3ea;font:400 .78rem var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l18-screen{border-radius:14px;overflow:hidden;background:#fff}
+/* the page looks like a plain browser page: every author style is reverted to the browser's own defaults */
+.l18-page{overflow:hidden auto;overscroll-behavior:contain;padding:8px;background:#fff;color:#000;font:16px/1.4 "Times New Roman",Times,serif;text-align:start;overflow-wrap:anywhere}
+.l18-page *{all:revert}
+.l18-page .l18-a{color:#0b57d0;text-decoration:underline;cursor:pointer;padding:.35em .1em;-webkit-tap-highlight-color:rgba(11,87,208,.25)}
+.l18-page .l18-pimg{max-width:100%;height:auto}
+.l18-page .l18-broken{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid #b9b9c6;color:#444;font:14px Arial,sans-serif}
+.l18-page .l18-ph{display:grid;place-items:center;min-height:100%;padding:20px;text-align:center;background:#f2f2f7;color:#5d6180;font:600 .95rem var(--f-body)}
+.l18-page .l18-404{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 12px;text-align:center;color:#5d6180;font:400 .9rem/1.6 var(--f-body)}
+.l18-page .l18-404 i{font-style:normal;font-size:2.2rem}
+.l18-page .l18-404 b{color:#202124;font:700 1.05rem Arial,sans-serif}
+.l18-page .l18-code{direction:ltr;unicode-bidi:isolate;padding:2px 8px;border-radius:6px;background:#f2f2f7;color:#202124;font:400 .85rem var(--f-mono)}
+.chip.l18-trip.l18-done{border-color:var(--teal);background:rgba(79,216,196,.14);color:var(--teal)}
+.chip.l18-trip.l18-done::before{content:"✓"}
+.l18-ftabs{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.l18-ftab{min-height:44px;padding:0 14px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);color:var(--ink-2);font:600 .9rem var(--f-mono)}
+.l18-ftab.l18-on{background:#0d1226;border-color:var(--gold);color:var(--gold)}
+.l18-ftab.l18-done::after{content:" ✓";color:var(--teal)}
+
+/* ---------- 8 · browser tabs and the heading outline ---------- */
+.l18-tabs{align-self:center;width:min(100%,460px);display:flex;gap:4px;padding:6px 6px 0;border-radius:12px 12px 0 0;background:#dee1e6;font-family:Arial,var(--f-body)}
+.l18-tab{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:4px;padding:8px;border-radius:8px 8px 0 0;background:#f1f3f4;color:#3c4043;font-size:.78rem;transition:.25s}
+.l18-tab span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.l18-tab i{font-style:normal}
+.l18-tab.l18-on{background:#fff;color:#202124;font-weight:700}
+.l18-outline{align-self:center;width:min(100%,400px);display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-radius:var(--r);background:var(--deep);border:1px solid var(--line)}
+.l18-olk{font:700 .85rem var(--f-mono);color:var(--ink-2);direction:ltr;text-align:left}
+.l18-ol{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);font-size:.88rem;transition:.25s}
+.l18-ol b{flex:none;font:700 .82rem var(--f-mono);color:var(--sky)}
+.l18-ol.l18-bad{border-color:var(--rose);background:rgba(255,125,146,.12)}
+.l18-ol.l18-bad b{color:var(--rose)}
+
+/* ---------- 11 · role swap ---------- */
+.l18-phase{align-self:center;width:min(100%,520px);display:flex;flex-direction:column;gap:10px}
+.l18-sabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.l18-sab{min-height:52px;padding:6px 10px;border-radius:12px;background:var(--glass-2);border:1px dashed var(--line);color:var(--ink);font-weight:600;font-size:.88rem;line-height:1.5}
+.l18-sab.l18-on{border-style:solid;border-color:var(--rose);background:rgba(255,125,146,.16);color:var(--rose)}
+.l18-sab.l18-on::before{content:"🙈 "}
+.l18-lines{direction:ltr;display:flex;flex-direction:column;gap:3px;padding:6px;border-radius:14px;background:var(--deep);border:1px solid var(--line)}
+.l18-ln{min-height:44px;display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;background:transparent;border:1px solid transparent;color:#ece9f8;text-align:left;font:400 .86rem/1.5 "JetBrains Mono","IBM Plex Sans Arabic",Consolas,monospace;font-variant-ligatures:none;overflow-wrap:anywhere}
+.l18-ln i{flex:none;width:1.8em;font-style:normal;color:var(--ink-3);text-align:right}
+.l18-ln span{min-width:0}
+.l18-ln:active{background:rgba(255,255,255,.08)}
+.l18-ln.l18-found{border-color:var(--teal);background:rgba(79,216,196,.14)}
+.l18-ln.l18-found i::before{content:"✓ ";color:var(--teal)}
+
+/* ---------- 12 · the English corner ---------- */
+.l18-read{align-self:center;width:min(100%,520px);display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;background:#fffdf5;color:#202124;border:2px solid #3a3d55}
+.l18-readk{font-weight:700;font-size:.88rem;color:#5f4b00}
+.l18-readk .kb{background:#fff;color:#a50e0e}
+.l18-words{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px 4px;text-align:left}
+.l18-w{flex:0 0 auto;width:auto;margin:0;min-height:42px;padding:0 5px;border:0;border-bottom:3px solid transparent;border-radius:4px;background:none;color:#202124;font:400 1.08rem/1.2 Georgia,"Times New Roman",serif}
+.l18-w:active{background:#f3ecd4}
+.l18-w.l18-on{border-bottom-color:#f2a900;background:#fff3c4}
+
+/* ---------- 13 · the boss's clock ---------- */
+.chip.l18-clock{font:700 1.05rem var(--f-mono);color:var(--gold);font-variant-numeric:tabular-nums}
+.chip.l18-clock.l18-late{font-size:.9rem;border-color:var(--gold)}
+
+/* code shows every character as typed (no font ligatures): after the font shorthands above, which reset it */
+.l18-dir,.l18-file,.l18-url,.l18-val-url,.l18-wire-url,.l18-err-line,.l18-olk,.l18-ol b,.l18-ftab,.l18-page .l18-code,.l18-num{font-variant-ligatures:none}
+
+@media (max-width:560px){
+  .l18-pair{grid-template-columns:minmax(0,1fr)}
+  .l18-sab{font-size:.82rem}
+  .l18-ln{font-size:.8rem}
+}

@@ -1,0 +1,17 @@
+[
+  {"type": "choice", "q": "أيّ وسم يضع الأرقام 1، 2، 3 قبل عناصر القائمة؟", "options": ["⁦<ul>⁩", "⁦<ol>⁩", "⁦<li>⁩"], "answer": 1},
+  {"type": "choice", "q": "قائمة «أشياء أحتاجها» للمباراة: الكرة والحذاء والماء. الترتيب فيها لا يهم. أيّ وسم يناسبها؟", "options": ["⁦<ol>⁩ قائمة مرتّبة (ordered list)", "⁦<ul>⁩ قائمة غير مرتّبة (unordered list)", "⁦<a>⁩ رابط (link)"], "answer": 1},
+  {"type": "choice", "q": "ماذا تحمل الخاصية ⁦href⁩ في هذا الرابط؟", "code": "<a href=\"facts.html\">Club facts</a>", "options": ["لون الرابط", "وجهة الرابط: الصفحة التي يذهب إليها الزائر", "الكلمات التي يراها الزائر ويضغطها"], "answer": 1},
+  {"type": "choice", "q": "ماذا تفعل ⁦target=\"_blank\"⁩ في الرابط؟", "options": ["تفتح الرابط في تبويب جديد", "تجعل الرابط عريضًا", "تحذف الرابط"], "answer": 0},
+  {"type": "choice", "q": "إلى أين يأخذك هذا الرابط؟", "code": "<a href=\"#players\">The players</a>", "options": ["إلى صفحة اسمها ⁦players.html⁩", "إلى العنصر الذي فيه ⁦id=\"players\"⁩ في الصفحة نفسها", "إلى موقع آخر"], "answer": 1},
+  {"type": "choice", "q": "لماذا نكتب ⁦alt⁩ لكل صورة؟", "options": ["ليكبر حجم الصورة", "نص بديل يصف الصورة: يظهر إذا لم تُحمَّل، ويقرؤه قارئ الشاشة لمن لا يرى", "ليصير لون الصورة أجمل"], "answer": 1},
+  {"type": "choice", "q": "صفحتك ⁦history.html⁩ داخل المجلد ⁦pages⁩. ماذا تعني ⁦../⁩ في أول هذا المسار؟", "code": "<img src=\"../images/logo.png\" alt=\"Club logo\">", "options": ["ادخل المجلد ⁦images⁩", "اصعد مجلدًا واحدًا إلى الأعلى", "احذف الصورة"], "answer": 1},
+  {"type": "choice", "q": "في المجلد ⁦images⁩ ملف اسمه ⁦stadium.jpg⁩، لكن هذه الصورة لم تظهر. ما الخطأ؟", "code": "<img src=\"images/stadum.jpg\" alt=\"The club stadium\">", "options": ["اسم المجلد خطأ", "اسم الملف مكتوب خطأ", "الامتداد خطأ: يجب أن يكون ⁦.png⁩"], "answer": 1},
+  {"type": "fill", "q": "ما الوسم الذي يصنع رابطًا؟ اكتبه.", "answer": ["<a>", "a", "<a >", "<a></a>", "<a href>", "<a href=\"\">", "<a href=\"\"></a>", "<a href=''>"]},
+  {"type": "fill", "q": "في وسم الصورة، ما اسم الخاصية التي تحمل مسار ملف الصورة؟ اكتبها.", "code": "<img ___=\"images/logo.png\" alt=\"Club logo\">", "answer": ["src", "src=", "src =", "src=\"\""]},
+  {"type": "fill", "q": "صفحتك ⁦index.html⁩ بجانب المجلد ⁦images⁩. اكتب المسار النسبي من صفحتك إلى صورة الملعب.", "code": "site/\n  index.html\n  images/\n    stadium.jpg", "answer": ["images/stadium.jpg", "./images/stadium.jpg", "\"images/stadium.jpg\"", "'images/stadium.jpg'", "src=\"images/stadium.jpg\"", "src='images/stadium.jpg'", "src=\"./images/stadium.jpg\""]},
+  {"type": "match", "q": "اختر المعنى العربي لكل كلمة:", "pairs": [["list", "قائمة"], ["ordered list", "قائمة مرتّبة"], ["unordered list", "قائمة غير مرتّبة"], ["link", "رابط"], ["image", "صورة"]]},
+  {"type": "match", "q": "اختر المعنى العربي لكل مصطلح:", "pairs": [["src (source)", "مصدر الصورة: مسار ملفها"], ["alt (alternative text)", "نص بديل يصف الصورة"], ["href", "وجهة الرابط"], ["relative path", "مسار نسبي: يبدأ من مكان الملف"], ["absolute path", "مسار مطلق: العنوان كاملًا"]]},
+  {"type": "text", "q": "اكتب هنا كود الروابط الثلاثة التي تضعها في أعلى صفحاتك الثلاث: ⁦index.html⁩ و ⁦facts.html⁩ وصفحتك الثالثة. ثم اكتب نصًّا بديلًا (alt) لثلاث صور من موضوعك، كأنك تصف كل صورة لشخص لا يرى."},
+  {"type": "file", "q": "من الذاكرة: اكتب على ورقة بخط يدك قائمة مرتّبة ⁦<ol>⁩ لأفضل 5 في موضوعك، فيها خمسة عناصر ⁦<li>⁩، ولا تنسَ ⁦</ol>⁩. صوّر الورقة وارفع الصورة هنا."}
+]

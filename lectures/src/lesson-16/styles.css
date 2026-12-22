@@ -1,0 +1,85 @@
+/* ===== lesson 16: tables and forms. Every class here starts with l16- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* things this lesson hides and shows again (q-card, film-quiz, btn and the l16 boxes all set a display) */
+#stage [hidden]{display:none!important}
+
+/* ---------- small shared bits ---------- */
+.l16-en{unicode-bidi:isolate;font-size:.92em;opacity:.85}
+.l16-note{text-align:center;max-width:60ch;margin-inline:auto}
+.l16-step{max-width:60ch;margin-inline:auto;font-size:1rem;line-height:1.8;text-wrap:balance}
+.l16-ask{min-height:3.2em;text-align:center}
+.l16-mean{min-height:3.4em;max-width:60ch;margin-inline:auto;text-align:center;font-weight:600;color:var(--ink-2);text-wrap:balance}
+/* the practice editor without its own preview: the live form below plays the browser */
+.l16-nopv .ck-view{display:none}
+
+/* ---------- a phone showing a page we draw ourselves (the hook, the input types, the live form) ---------- */
+.l16-ph{align-self:center;width:min(100%,375px);padding:6px 8px 8px;border-radius:22px;background:#0a0b14;border:2px solid #3a3d55;box-shadow:0 18px 44px -18px #000}
+.l16-url{direction:ltr;margin:0 0 6px;padding:5px 12px;border-radius:99px;background:#20243d;color:#cfd3ea;font:400 .78rem var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l16-scr{color-scheme:light;border-radius:14px;overflow:hidden;padding:10px 12px;background:#fff;color:#111;font:400 16px/1.5 "Times New Roman",Times,serif;overflow-wrap:anywhere}
+.l16-apptop{margin:-10px -12px 10px;padding:10px 14px;background:#0b6b3a;color:#fff;font:700 .98rem/1.4 var(--f-display)}
+
+/* the live form: labels and boxes are big enough for a finger */
+.l16-form label{display:inline-block;min-height:44px;padding:10px 4px 4px;border-radius:8px;cursor:pointer}
+.l16-form input:not([type=radio]):not([type=checkbox]),.l16-form textarea,.l16-form select{max-width:100%;min-height:40px;padding:4px 8px;font-size:16px}
+.l16-form textarea{width:100%;min-height:70px}
+.l16-form input[type=radio],.l16-form input[type=checkbox]{width:22px;height:22px;margin:0 4px;vertical-align:middle}
+.l16-form button{min-height:44px;margin-top:8px;padding:0 18px;font-size:16px}
+.l16-form label.l16-lok{background:#dff5ec}
+.l16-form label.l16-lno{background:#ffe1e6}
+.l16-form label.l16-lok::after{content:" ✓";color:#0a8a5a;font-weight:700}
+.l16-form label.l16-lno::after{content:" ✗";color:#d0314f;font-weight:700}
+.l16-pickrow{display:inline-flex;align-items:center;margin-inline-end:10px}
+.l16-tip{margin:4px 0 6px;padding:6px 10px;border-radius:8px;background:#fff4d6;border:1px solid #e0a800;color:#5a3d00;font:600 .9rem/1.6 var(--f-body);animation:pop .35s}
+.l16-tip b{color:#8a5a00}
+.l16-sent{margin-top:10px;padding:10px 12px;border-radius:10px;background:#e8f7f1;border:1px solid #4fb89b;color:#123;font:400 .9rem/1.6 var(--f-body);animation:pop .4s}
+.l16-sent b{display:block;color:#0a6a4a}
+.l16-sent small{display:block;color:#456;font-size:.8rem}
+.l16-sent .kb{color:#994500;background:#fff;border-color:#bcd}
+.l16-data{direction:ltr;text-align:left;margin:6px 0;padding:6px 10px;border-radius:8px;background:#fff;font:400 .88rem/1.7 var(--f-mono);overflow-wrap:anywhere}
+.l16-data>div{unicode-bidi:plaintext}
+.l16-k{color:#994500} .l16-v{color:#1a1aa6} .l16-data i{color:#888}
+
+/* ---------- 2 · the hook: a league table and a sign-up page ---------- */
+.l16-lg{width:100%;border-collapse:collapse;font:600 .92rem/1.3 var(--f-body);text-align:center;font-variant-numeric:tabular-nums}
+.l16-lg th,.l16-lg td{height:44px;padding:4px;border:1px solid #d8dde6;cursor:pointer;transition:background .2s}
+.l16-lg th{background:#e9f5ee;color:#0b6b3a}
+.l16-lg .l16-hl{background:#ffe08a}
+.l16-su{display:flex;flex-direction:column;gap:2px;font:400 .95rem/1.4 var(--f-body)}
+.l16-sp{display:block;width:100%;min-height:44px;margin:0;padding:6px 8px;text-align:start;border-radius:10px;background:none;border:2px solid transparent;color:#111;font:inherit;transition:background .2s}
+.l16-sl{font-weight:700}
+.l16-si{border:1.5px solid #aab;background:#fff}
+.l16-si i{font-style:normal;color:#555}
+.l16-sb{margin-top:8px;text-align:center;background:#0b6b3a;color:#fff;font-weight:700}
+.l16-sp.l16-hl{border-color:#e0a800;background:#ffe08a;color:#111}
+
+/* ---------- 3 · x-ray of a table ---------- */
+.l16-chips{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.l16-chip{min-width:64px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);color:var(--rose);font:700 1.05rem var(--f-mono);transition:.2s}
+.l16-chip.l16-on{border-color:var(--teal);background:rgba(79,216,196,.14);color:var(--teal)}
+.l16-chip.l16-cur{box-shadow:0 0 0 2px var(--gold)}
+.l16-xwrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.l16-xt{border-collapse:collapse;background:#fff;color:#111;font:600 .95rem/1.4 var(--f-body);transition:box-shadow .2s}
+.l16-xt caption{padding:6px 10px;background:#fff;color:#0b6b3a;font-weight:700;border-radius:10px 10px 0 0}
+.l16-xt th,.l16-xt td{padding:6px 12px;border:1px solid #999;text-align:center;transition:background .2s}
+.l16-xt.l16-xon{box-shadow:0 0 0 4px var(--gold)}
+.l16-xt caption.l16-xon{background:#ffe08a}
+.l16-xt tr.l16-xon>*{background:#fff3c4;border-bottom:3px solid #e0a800}
+.l16-xt th.l16-xon,.l16-xt td.l16-xon{background:#ffe08a}
+.l16-xcode{width:min(100%,560px);font-size:.82rem;line-height:1.7}
+.l16-xl{display:block;padding:0 4px;border-radius:6px}
+.l16-xl.l16-xon{background:rgba(255,198,92,.22);box-shadow:inset 0 0 0 1px rgba(255,198,92,.6)}
+
+/* ---------- 6 · the contact form ---------- */
+.l16-legend{display:flex;flex-direction:column;gap:6px;padding:12px 14px;font-size:.92rem;line-height:1.8}
+
+/* ---------- 7 · the input types ---------- */
+.l16-tcode{align-self:center;width:min(100%,460px)}
+
+/* code shows every character as typed (no font ligatures): after the font shorthands above, which reset it */
+.l16-chip,.l16-xcode,.l16-data,.l16-url{font-variant-ligatures:none}
+
+@media (max-width:560px){
+  .l16-chip{min-width:56px;font-size:.98rem}
+  .l16-lg{font-size:.85rem}
+  .l16-xt th,.l16-xt td{padding:5px 8px}
+}

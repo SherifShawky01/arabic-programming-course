@@ -1,0 +1,182 @@
+{
+ "1": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: رحلة مازن في عالم الكود",
+   "url": "/lectures/lesson-01.html"
+  },
+  {
+   "type": "video",
+   "title": "يعني إيه برمجة ولغة برمجة وكود؟ (عربي)",
+   "url": "https://www.youtube.com/watch?v=-5RfI6JvWvs"
+  },
+  {
+   "type": "video",
+   "title": "كيف تعمل مواقع الويب (عربي)",
+   "url": "https://www.youtube.com/watch?v=a1jSDxrb0tw"
+  },
+  {
+   "type": "video",
+   "title": "كيف تعمل المواقع من Frontend إلى Backend (عربي)",
+   "url": "https://www.youtube.com/watch?v=JSAn4ZEobL8"
+  }
+ ],
+ "2": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: ورشة مازن",
+   "url": "/lectures/lesson-02.html"
+  },
+  {
+   "type": "video",
+   "title": "شرح كل مكونات الحاسوب الأساسية في 6 دقائق (عربي)",
+   "url": "https://www.youtube.com/watch?v=Ddr2VKLXM5E"
+  },
+  {
+   "type": "video",
+   "title": "تحميل وتثبيت VS Code وكتابة أول برنامج (عربي)",
+   "url": "https://www.youtube.com/watch?v=iBhVeusEyzg"
+  },
+  {
+   "type": "video",
+   "title": "شرح إضافة Live Server (عربي)",
+   "url": "https://www.youtube.com/watch?v=TdYOWu3e6nA"
+  },
+  {
+   "type": "video",
+   "title": "Inside your computer: تمرين استماع بالإنجليزية، شغّل الترجمة العربية",
+   "url": "https://www.youtube.com/watch?v=AkFi90lZmXA"
+  },
+  {
+   "type": "link",
+   "title": "تمرين الكتابة السريعة: monkeytype",
+   "url": "https://monkeytype.com"
+  }
+ ],
+ "3": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: رحلة الضغطة",
+   "url": "/lectures/lesson-03.html"
+  }
+ ],
+ "4": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: اللغة السرّية للمفاتيح",
+   "url": "/lectures/lesson-04.html"
+  }
+ ],
+ "5": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: مازن والروبوت",
+   "url": "/lectures/lesson-05.html"
+  }
+ ],
+ "6": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: مازن طبيب الجوالات",
+   "url": "/lectures/lesson-06.html"
+  }
+ ],
+ "7": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: درع مازن",
+   "url": "/lectures/lesson-07.html"
+  }
+ ],
+ "8": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: مكتب مازن",
+   "url": "/lectures/lesson-08.html"
+  }
+ ],
+ "9": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: أدوات مازن الأربع",
+   "url": "/lectures/lesson-09.html"
+  }
+ ],
+ "10": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: مخططات مازن",
+   "url": "/lectures/lesson-10.html"
+  }
+ ],
+ "11": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: مازن المحقّق",
+   "url": "/lectures/lesson-11.html"
+  }
+ ],
+ "12": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: امتحان تجريبي: أساسيات التقنية",
+   "url": "/lectures/lesson-12.html"
+  }
+ ],
+ "13": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: امتحان تجريبي: التفكير الحسابي",
+   "url": "/lectures/lesson-13.html"
+  }
+ ],
+ "14": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: أول صفحة لمازن",
+   "url": "/lectures/lesson-14.html"
+  }
+ ],
+ "15": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: قوائم وروابط وصور",
+   "url": "/lectures/lesson-15.html"
+  }
+ ],
+ "16": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: جداول ونماذج مازن",
+   "url": "/lectures/lesson-16.html"
+  }
+ ],
+ "17": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: صفحات للجميع",
+   "url": "/lectures/lesson-17.html"
+  }
+ ],
+ "18": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: موقعي، النسخة الأولى",
+   "url": "/lectures/lesson-18.html"
+  }
+ ],
+ "19": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: ألوان مازن",
+   "url": "/lectures/lesson-19.html"
+  }
+ ],
+ "20": [
+  {
+   "type": "lecture",
+   "title": "افتح المحاضرة التفاعلية: صناديق مازن",
+   "url": "/lectures/lesson-20.html"
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+/* ===== lesson 13: the mock exam. Every class here starts with l13- (or is scoped under one), so nothing clashes with the shared sheets. ===== */
+
+/* ---------- small shared bits ---------- */
+.l13-en{direction:ltr;unicode-bidi:isolate;font-family:var(--f-mono);font-size:.9em;color:var(--gold)}
+.q-text .l13-kb,.hint .l13-kb{font-size:.86em}
+.l13-num{width:6.5ch;text-align:center;font:700 1.25rem var(--f-mono);min-height:46px}
+.l13-num.l13-okd{border-color:var(--teal);color:var(--teal)}
+.l13-numrow .btn,.l13-check,.l13-markbtn,.l13-read,.l13-ring,.l13-quiet{min-height:46px}
+#scene-hook .opt,[id^="scene-t"] .opt,#scene-english .opt,#scene-warm .opt,#scene-mark .opt,#scene-redo .opt,#scene-alone .opt{min-height:44px}
+.l13-task{display:flex;flex-direction:column;gap:14px;width:100%}
+.l13-paperbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.l13-paperbar .chip{padding:.15em .9em;font-size:.86rem}
+.l13-clock{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.l13-mission{font-size:1rem;line-height:1.7;text-wrap:balance}
+.l13-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.l13-grid2 .opt{padding:.45em .5em;line-height:1.45}
+/* a panel pinned to the bottom of the screen: the chart or the table scrolls above it, the question never leaves */
+.l13-ctl{position:sticky;bottom:0;z-index:4;align-self:center;width:min(100%,640px);display:flex;flex-direction:column;gap:8px;align-items:center;padding:10px 12px;border-radius:var(--r-lg) var(--r-lg) 0 0;background:rgba(9,14,40,.96);border:1px solid var(--line);border-bottom:0}
+.l13-ctl .say{min-height:1.6em;font-size:.93rem;line-height:1.6}
+.l13-ctl .q-text{font-size:1rem;line-height:1.6}
+.l13-ctl .opt{padding:.4em 1em;font-size:.93rem;line-height:1.5}
+.l13-ctl .opts{gap:8px}
+.l13-ask{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+
+/* ---------- the hook ---------- */
+.l13-then .step{min-height:40px;padding:.35em .8em;font-size:.92rem;line-height:1.5}
+.tiles.l13-now{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.l13-now .tile-f,.l13-now .tile-b{min-height:118px;text-align:center}
+.l13-now .tile-f b{font:700 1.1rem var(--f-display)}
+.l13-now .tile-b b{color:var(--gold);font:700 1rem var(--f-display)}
+.l13-now .tile-b span{font-size:.8rem;line-height:1.55}
+
+/* ---------- the English corner ---------- */
+.l13-gloss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr}
+.l13-w{display:flex;flex-direction:column;align-items:center;padding:4px 10px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.l13-w b{font:700 1.15rem/1.5 var(--f-mono);color:#fff}
+.l13-w small{color:var(--ink-2);font-size:.82rem;line-height:1.4}
+.l13-w.l13-lead{border-color:var(--gold);background:rgba(255,198,92,.14)}
+.l13-w.l13-lead b{color:var(--gold)}
+.l13-cmds{align-self:center;width:min(100%,520px);display:flex;flex-direction:column;gap:6px}
+.l13-cmds[hidden]{display:none}
+.l13-cmd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:6px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.l13-cmd b{font:700 .95rem var(--f-mono);color:var(--gold)}
+.l13-cmd span{font-weight:700}
+
+/* ---------- pseudocode: always left-to-right ---------- */
+.l13-code{align-self:center;width:min(100%,460px);display:flex;flex-direction:column;direction:ltr;text-align:left;padding:6px;border-radius:var(--r);background:var(--deep);border:1px solid var(--line);border-left:4px solid var(--violet)}
+.l13-cl{display:flex;align-items:baseline;gap:8px;width:100%;padding:2px 8px;border:1px solid transparent;border-radius:8px;background:none;text-align:left;color:var(--ink);font:inherit;scroll-margin:12px 0 260px}
+.l13-cl i{flex:none;width:1.3em;text-align:right;font:500 .7rem var(--f-mono);color:var(--ink-3);font-style:normal}
+.l13-cl code{font:400 .88rem/1.7 var(--f-mono);white-space:pre-wrap}
+.l13-i1{padding-left:1.6em}.l13-i2{padding-left:2.6em}
+.l13-code .l13-i1 i{margin-left:-.8em}.l13-code .l13-i2 i{margin-left:-1.8em}
+.l13-kw{color:var(--gold);font-weight:700}
+.l13-cl.l13-on{background:rgba(255,198,92,.2);border-color:var(--gold)}
+.l13-code.l13-hot .l13-cl{min-height:44px;align-items:center;margin-block:2px;border-color:var(--line);cursor:pointer}
+.l13-cl.l13-bad{background:rgba(255,125,146,.18);border-color:var(--rose)!important}
+.l13-cl.l13-bad code,.l13-cl.l13-bad .l13-kw{color:var(--rose)}
+.l13-cl.l13-fixed{background:rgba(79,216,196,.16);border-color:var(--teal)!important}
+.l13-cl.l13-fixed code,.l13-cl.l13-fixed .l13-kw{color:var(--teal)}
+.l13-lit{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-inline:auto;padding:.1em .8em;border-radius:10px;background:rgba(255,198,92,.14);border:1px solid rgba(255,198,92,.5);font:600 .9rem/1.7 var(--f-mono);color:#fff;white-space:pre-wrap}
+.l13-fix{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;text-align:center}
+
+/* ---------- build a program by tapping lines ---------- */
+.l13-build{padding:12px;display:flex;flex-direction:column}
+.l13-pool,.l13-prog{display:flex;flex-direction:column;gap:6px;direction:ltr}
+.l13-ln{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 10px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);text-align:left;color:var(--ink);font:inherit}
+.l13-ln code{font:500 .9rem/1.5 var(--f-mono);white-space:pre-wrap}
+.l13-ln i{flex:none;width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%;background:rgba(255,198,92,.2);color:var(--gold);font:700 .78rem var(--f-mono);font-style:normal}
+.l13-prog .l13-i1{padding-left:2.2em}
+.l13-ln.l13-okd{border-color:var(--teal);background:rgba(79,216,196,.14)}
+.l13-ln.l13-bad{border-color:var(--rose);background:rgba(255,125,146,.16);animation:shake .42s}
+.l13-pool.l13-full .l13-ln{opacity:.45}
+.l13-prog .hint{text-align:center}
+
+/* ---------- the trace table ---------- */
+.l13-trace{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.l13-tt{width:min(100%,460px);border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--glass);font:600 1rem/1.4 "JetBrains Mono","IBM Plex Sans Arabic",Consolas,"Segoe UI",Tahoma,monospace;text-align:center}
+.l13-tt th{padding:5px 1px;background:rgba(255,198,92,.16);color:var(--gold);font-size:.8rem;white-space:nowrap}
+.l13-tt td{height:34px;padding:2px;border-top:1px solid var(--line)}
+.l13-tt th+th,.l13-tt td+td{border-left:1px solid var(--line)}
+.l13-tt .l13-step{width:28%;font:500 .78rem var(--f-body);color:var(--ink-2)}
+.l13-tt tr{scroll-margin:10px 0 250px}
+.l13-tt td.l13-old{color:var(--ink-3)}
+.l13-tt td.l13-new{color:var(--teal)}
+.l13-tt td.l13-q{color:var(--gold);background:rgba(255,198,92,.2);box-shadow:inset 0 0 0 2px var(--gold)}
+.l13-tt td.l13-in,.l13-res.l13-in,.l13-mk.l13-in{animation:pop .45s}
+
+/* ---------- the flowchart (lesson 10's layout): a rail for the arrow that goes back up, the main line, the side ---------- */
+.l13-parabox{padding:12px 16px;display:flex;flex-direction:column;gap:4px;font-size:.95rem;line-height:1.8}
+.l13-flow{position:relative;align-self:center;width:min(100%,430px);display:grid;grid-template-columns:16px minmax(0,1.35fr) minmax(0,1fr);gap:3px 8px;justify-items:center;align-items:center}
+.l13-flow[hidden]{display:none}
+.l13-main{grid-column:2}
+.l13-side{grid-column:3;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.l13-node{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:5px 10px;text-align:center;font-weight:600;font-size:.9rem;line-height:1.4;transition:.3s;scroll-margin:12px 0 270px}
+.l13-node span{position:relative}
+.l13-nc{font:700 .76rem/1.45 var(--f-mono)}
+.l13-ph{border-radius:12px;border:2px dashed var(--line);color:var(--ink-3)}
+.l13-oval{width:70%;border-radius:99px;background:rgba(79,216,196,.16);border:2px solid var(--teal)}
+.l13-side .l13-oval{width:90%}
+.l13-box{border-radius:6px;background:rgba(134,189,255,.16);border:2px solid var(--sky)}
+.l13-para.l13-node{width:calc(100% - 16px);padding:5px 10px;font-size:.9rem;line-height:1.4}
+.l13-para.l13-node::before{content:"";position:absolute;inset:0;transform:skewX(-16deg);border-radius:4px;background:rgba(185,162,255,.18);border:2px solid var(--violet);transition:.3s}
+.l13-dia{min-height:112px;padding:0;background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);font-size:.82rem}
+.l13-dia::before{content:"";position:absolute;inset:3px;background:#1b1f4d;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transition:.3s}
+.l13-dia span{max-width:62%}
+.l13-node.l13-run{border-color:var(--gold);background:rgba(255,198,92,.34);box-shadow:0 0 22px -2px var(--gold);transform:scale(1.04)}
+.l13-para.l13-node.l13-run{background:none;box-shadow:none}
+.l13-para.l13-node.l13-run::before{border-color:var(--gold);background:rgba(255,198,92,.34);box-shadow:0 0 22px -2px var(--gold)}
+.l13-dia.l13-run{background:#fff3c4;box-shadow:none;transform:scale(1.06)}
+.l13-dia.l13-run::before{background:#7a5a17}
+.l13-arr{min-height:18px;color:var(--ink-3);font-size:.9rem;font-weight:700;line-height:18px}
+.l13-ret{position:relative;align-self:stretch;width:2px}
+.l13-lab{flex:none;padding:0 .6em;color:var(--ink-2);font:700 .8rem var(--f-display)}
+.l13-rail{--c:var(--gold);position:relative;grid-column:1/3;align-self:stretch;justify-self:stretch;margin-block:9px;margin-inline-end:calc((100% - 24px)/2);border:2px solid var(--c);border-inline-end:0;border-start-start-radius:10px;border-end-start-radius:10px;pointer-events:none;filter:drop-shadow(0 0 4px var(--c))}
+.l13-rail::before{content:"";position:absolute;top:-7px;inset-inline-end:-3px;border:6px solid transparent;border-inline-start-color:var(--c)}
+.l13-rail::after{content:"";position:absolute;bottom:0;inset-inline-end:-1px;width:2px;height:11px;background:var(--c)}
+.l13-rail.l13-in{animation:pop .45s}
+.l13-pipe{grid-column:3;align-self:stretch;width:0;margin-block:-3px;border-inline-start:2px solid var(--ink-3);opacity:.7}
+.l13-drop{align-self:stretch}
+.l13-sp{flex:1}
+.l13-stem{flex:1;width:0;min-height:4px;border-inline-start:2px solid var(--ink-3);opacity:.7}
+/* nodes he can tap to say where the arrow goes back to */
+.l13-pick{cursor:pointer;outline:2px dashed rgba(255,255,255,.55);outline-offset:3px;border-radius:10px}
+.l13-dia.l13-pick{outline:0;background:#fff}
+
+/* ---------- the four shapes to choose from ---------- */
+.l13-mini{flex:none;display:block;width:40px;height:22px;border:2px solid var(--ink-2)}
+.l13-m-oval{border-radius:99px;border-color:var(--teal)}
+.l13-m-box{border-radius:4px;border-color:var(--sky)}
+.l13-m-dia{width:22px;height:22px;margin-inline:9px;border-color:var(--gold);transform:rotate(45deg) scale(.82)}
+.l13-m-para{border-color:var(--violet);border-radius:3px;transform:skewX(-18deg)}
+.l13-shapes{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.l13-shape{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 8px;text-align:start;border-radius:14px;background:var(--glass-2);border:1px solid var(--line)}
+.l13-shape span{display:flex;flex-direction:column;min-width:0}
+.l13-shape b{font:700 .88rem/1.35 var(--f-display)}
+.l13-shape small{color:var(--ink-3);font-size:.72rem;line-height:1.3}
+.l13-shape small bdi{font-family:var(--f-mono)}
+
+/* ---------- binary and the truth table ---------- */
+.l13-bin{width:100%;text-align:center}
+.l13-bits{letter-spacing:.12em}
+.l13-rule{font-size:1.05rem}
+.l13-truth{width:min(100%,420px);border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--glass);text-align:center}
+.l13-truth th{padding:6px 4px;background:rgba(255,198,92,.16);color:var(--gold);font-size:.85rem}
+.l13-truth td{height:40px;padding:2px 4px;border-top:1px solid var(--line);font-weight:600}
+.l13-truth th+th,.l13-truth td+td{border-inline-start:1px solid var(--line)}
+.l13-truth tr.l13-cur td{background:rgba(255,198,92,.16)}
+.l13-res{color:var(--gold)}
+.l13-res.l13-rings{color:var(--teal)}
+.l13-res.l13-silent{color:var(--ink-2)}
+.l13-static .bulb{cursor:default}
+
+/* ---------- the marking ---------- */
+.l13-marks{display:flex;flex-direction:column;gap:6px;padding:10px 12px}
+.l13-mrow{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 6px;border-radius:12px;border:1px solid transparent;transition:.3s}
+.l13-mrow.l13-full{border-color:rgba(79,216,196,.5);background:rgba(79,216,196,.08)}
+.l13-mrow.l13-lost{border-color:rgba(255,125,146,.45);background:rgba(255,125,146,.07)}
+.l13-mic{flex:none;font-size:1.4rem;line-height:1}
+.l13-mname{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem;line-height:1.4}
+.l13-mbar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.l13-mbar i{display:block;width:0;height:100%;background:var(--gold);transition:width .8s}
+.l13-mrow.l13-full .l13-mbar i{background:var(--teal)}
+.l13-mval{flex:none;display:flex;align-items:center}
+.l13-mk{min-width:4.2em;text-align:center;font:700 1rem var(--f-mono);color:var(--gold)}
+.l13-markbtn{padding:.3em 1em}
+.l13-markbtn:not([hidden])~.l13-mk,.l13-mk:has(~.l13-markbtn:not([hidden])){display:none}
+.l13-total{display:flex;flex-direction:column;gap:10px;padding:12px 16px}
+.l13-total[hidden],.l13-weak[hidden]{display:none}
+.l13-sum{font:800 1.5rem var(--f-mono);color:var(--gold)}
+.l13-meter{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.12);direction:ltr}
+.l13-meter i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,var(--gold-2),var(--gold))}
+.l13-pass{position:absolute;left:70%;top:-6px;bottom:-6px;border-left:2px dashed #fff}
+.l13-pass small{position:absolute;top:100%;left:-.9em;font:700 .75rem var(--f-mono);color:#fff}
+.l13-weak{display:flex;flex-direction:column;gap:6px;padding:12px 14px}
+.l13-wlist{display:flex;flex-direction:column;gap:6px}
+.l13-witem{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;padding:6px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-weight:600}
+.l13-witem small{color:var(--rose);font-weight:500}
+.l13-witem.l13-top{border-color:var(--rose);background:rgba(255,125,146,.12)}
+
+/* ---------- the redo ---------- */
+.l13-tip{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-color:rgba(255,198,92,.55)}
+.l13-tname{font:700 1.2rem var(--f-display)}
+.l13-tip p{line-height:1.8}
+
+/* code is read character by character: <= and <> must stay two characters (this comes after every font shorthand above) */
+.l13-en,.l13-kb,.l13-code,.l13-cl code,.l13-lit,.l13-tt,.l13-ln code,.l13-nc,.l13-w b,.l13-cmd b,.opt .ltr,.opt .kb{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+
+@media (max-width:560px){
+  .l13-cl code{font-size:.84rem}
+  .l13-ln code{font-size:.86rem}
+  .l13-tt{font-size:.95rem}
+  /* "Parallelogram" has to fit beside its icon in half a 375px row */
+  .l13-shape{gap:6px;padding:6px}
+  .l13-shape .l13-mini{width:30px}
+  .l13-shape b{font-size:.8rem}
+}
