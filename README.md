@@ -7,9 +7,9 @@ that work like small games, and a learning platform with homework, automatic mar
 It was designed for a beginner who has only a phone and little English.
 
 <p>
-<img src="media/platform.png" width="230" alt="Learning platform on a phone">
-<img src="media/lecture-binary.png" width="230" alt="Interactive station">
-<img src="media/lecture-code.png" width="230" alt="Code editor station">
+<img src="media/platform.png" width="32%" alt="Learning platform on a phone">
+<img src="media/lecture-binary.png" width="32%" alt="Interactive station">
+<img src="media/lecture-code.png" width="32%" alt="Code editor station">
 </p>
 
 `JavaScript` without a framework · `Python` build scripts · `Vercel Functions` · `Neon Postgres` · `Vercel Blob` · `Playwright`
